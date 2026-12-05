@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24869574
+
 Burdzy and Scheutzow (Probab. Theory Related Fields 160 (2014)) call a continuous process on the real line a forward
 Brownian motion if it is a standard Brownian motion forward in time from random times tending to minus infinity, a
 backward Brownian motion if its time reversal is one, and a two-sided Brownian motion if from one random time it is
