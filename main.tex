@@ -1,0 +1,1277 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+
+\newtheorem{definition}[theorem]{Definition}
+
+\begin{document}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\W}{\mathbf W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+
+\title[Independent cuts and two-sided Brownian motion]{Independent cuts and two-sided Brownian motion: three problems
+of Burdzy and Scheutzow}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60J65, 60G17, 60G15}
+\keywords{forward Brownian motion, backward Brownian motion, two-sided Brownian motion, shift coupling, random time,
+Gaussian moving average, Rice formula}
+
+\begin{abstract}
+Burdzy and Scheutzow call a continuous process on the real line a forward Brownian motion if it is a standard Brownian
+motion forward in time from random times tending to $-\infty$, a backward Brownian motion if its time reversal is one,
+and a two-sided Brownian motion if from one random time it is Brownian in both directions with independent halves. We
+answer their three questions on these notions. A decomposable forward Brownian motion that is also a backward Brownian
+motion is two-sided; cuts tending to $-\infty$ with a Brownian future, together with one random time from which the
+past is Brownian, suffice. Independence at a single cut does not: there is a forward and backward Brownian motion with
+independent halves at time $0$ that is not two-sided, and a forward Brownian motion with a Brownian past at time $0$
+and independent halves at time $1$ that is not two-sided. Random times may use randomness independent of $X$, as in
+the proof of Theorem~5.1 of Burdzy and Scheutzow. If every random time must be a function of the path, the answers
+are not established here.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $X=(X_t)_{t\in\R}$ be a real process with continuous paths. A \emph{random time} is a real random variable; in
+Section~\ref{sec:conv} we fix the probability spaces on which random times may live. Burdzy and
+Scheutzow~\cite[Definition~2.1]{BS} make the following definitions.
+\begin{itemize}
+\item $X$ is a \emph{forward Brownian motion} (FBM) if there are random times $S_n$, $-n\in\{0,1,2,\dots\}$, with
+$S_n\to-\infty$ almost surely as $n\to-\infty$, such that for every $n$ the process $(X_{S_n+t}-X_{S_n})_{t\ge0}$ is a
+standard Brownian motion.
+\item $X$ is a \emph{backward Brownian motion} (BBM) if $(X_{-t})_{t\in\R}$ is an FBM.
+\item $X$ is a \emph{two-sided Brownian motion} (2BM) if there is a random time $S$ such that
+$(X_{S+t}-X_S)_{t\ge0}$ and $(X_{S-t}-X_S)_{t\ge0}$ are independent standard Brownian motions.
+\end{itemize}
+A standard Brownian motion starts at $0$. The process $X$ is \emph{decomposable}~\cite[Definition~2.2]{BS} if, after
+a shift by a random time $U$, it is a concatenation of independent pieces $(T_k,(B^k_t)_{t\in[0,T_k]})$, $k\in\mathbb
+Z$. Here $B^k$ is a Brownian motion for a normal filtration $\mathcal F^k$, $T_k$ is a finite $\mathcal F^k$-stopping
+time, and $\sum_{k\ge1}T_k=\sum_{k\le-1}T_k=\infty$ almost surely. Section~\ref{sec:71} recalls the precise form.
+
+Burdzy and Scheutzow asked the following questions~\cite[Section~7]{BS}.
+\begin{itemize}
+\item[7.1.] Let $X$ be a decomposable FBM which is also a BBM (the BBM may or may not be assumed decomposable). Is $X$
+a 2BM?~\cite[Problem~7.1]{BS}
+\item[7.2.] Let $X$ be an FBM and a BBM, and let $T$ be a random time such that $(X_{T+t}-X_T)_{t\ge0}$ and
+$(X_{T-t}-X_T)_{t\ge0}$ are independent. Is $X$ a 2BM?~\cite[Problem~7.2]{BS}
+\item[7.3.] Let $X$ be an FBM, and let $S$ and $T$ be random times such that $(X_{T+t}-X_T)_{t\ge0}$ and
+$(X_{T-t}-X_T)_{t\ge0}$ are independent and $(X_{S-t}-X_S)_{t\ge0}$ is a standard Brownian motion. Is $X$ a
+2BM?~\cite[Problem~7.3]{BS}
+\end{itemize}
+The hypotheses of 7.1 imply those of 7.2: a decomposable process has independent halves at each block boundary
+after the shift by $U$, that is, at the times $U+S_k$ in the notation recalled in Section~\ref{sec:71}. The
+hypotheses of 7.2 imply those of 7.3: a BBM supplies the time $S$. So an affirmative answer to 7.3 would give one to
+7.2, and an affirmative answer to 7.2 would give one to 7.1. (The sentence after Problem~7.3 in~\cite{BS} states these
+two implications in the opposite direction.) Our answers are yes, no and no. They are consistent with these
+implications.
+
+We call a random time $C$ a \emph{Brownian cut} of $X$ if $(X_{C+t}-X_C)_{t\ge0}$ is a standard Brownian motion and is
+independent of $(X_{C-t}-X_C)_{t\ge0}$. We call $S$ a \emph{backward Brownian origin} if $(X_{S-t}-X_S)_{t\ge0}$ is a
+standard Brownian motion.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a continuous process. Assume that $X$ has Brownian cuts $C_n$, $n\ge1$, with $C_n\to-\infty$ almost surely,
+and that $X$ has one backward Brownian origin $S$. Then $X$ is a 2BM. More precisely, let $U$ be uniform on $[0,1]$
+and independent of $X$. There is a Borel function $h$ such that the random time $H=h\bigl((X_t-X_0)_{t\in\R},U\bigr)$
+has the following property: $(X_{H+t}-X_H)_{t\ge0}$ and $(X_{H-t}-X_H)_{t\ge0}$ are independent standard Brownian
+motions.
+\end{theorem}
+
+No independence between $S$ and the cuts is assumed, and $S$ may depend on the whole path. The cuts $C_n$ need not be
+monotone in $n$ and need not be stopping times.
+
+\begin{corollary}\label{cor:71}
+A decomposable FBM which is also a BBM is a 2BM. Thus the answer to Problem~7.1 is yes, whether or not the BBM is
+assumed decomposable.
+\end{corollary}
+
+With random times as in Definition~\ref{def:conv}, since a 2BM is a BBM (see~\cite[Section~2.1, after
+Definition~2.1]{BS}), for a decomposable FBM being a BBM is equivalent to being a 2BM. So the
+two alternatives ``a BBM (or 2-sided BM)'' in~\cite[Problem~7.4]{BS} coincide, and~\cite[Problem~7.7]{BS} is
+equivalent to asking for a decomposable FBM with $\sup_k|T_k|<\infty$ almost surely that is not a 2BM.
+
+\begin{theorem}\label{thm:72}
+There is a continuous process $X$ with $X_0=0$ such that $X$ is an FBM and a BBM, the processes $(X_t)_{t\ge0}$ and
+$(X_{-t})_{t\ge0}$ are independent, and $X$ is not a 2BM. Its law is invariant under the time reversal
+$X\mapsto(X_{-t})_{t\in\R}$. Thus the answer to Problem~7.2 is no.
+\end{theorem}
+
+\begin{theorem}\label{thm:73}
+There is a continuous process $X$ with $X_0=0$ such that $X$ is an FBM, $(X_{-t})_{t\ge0}$ is a standard Brownian
+motion, $(X_{1+t}-X_1)_{t\ge0}$ is a standard Brownian motion independent of $(X_{1-t}-X_1)_{t\ge0}$, and $X$ is not a
+2BM. Thus the answer to Problem~7.3 is no.
+\end{theorem}
+
+Theorem~\ref{thm:72} also answers Problem~7.3, since its hypotheses imply those of 7.3. Theorem~\ref{thm:73} has a
+much simpler proof, a Brownian future at the cut, and deterministic times $S=0$ and $T=1$.
+
+Let $\W_+$ be the law of standard Brownian motion on paths on $[0,\infty)$. The next proposition explains why the
+halves at the independent cut must be singular in any counterexample.
+
+\begin{proposition}\label{prop:ac}
+Let $T$ be a random time at which $(X_{T+t}-X_T)_{t\ge0}$ and $(X_{T-t}-X_T)_{t\ge0}$ are independent.
+\begin{enumerate}
+\item[(a)] If $X$ is a BBM and the law of $(X_{T+t}-X_T)_{t\ge0}$ is absolutely continuous with respect to $\W_+$,
+then $X$ is a 2BM.
+\item[(b)] If $X$ is an FBM and the law of $(X_{T-t}-X_T)_{t\ge0}$ is absolutely continuous with respect to $\W_+$,
+then $X$ is a 2BM.
+\end{enumerate}
+\end{proposition}
+
+By Proposition~\ref{prop:ac}(a) applied at $T=1$, the process of Theorem~\ref{thm:73} is not a BBM. In
+Theorem~\ref{thm:72} both halves at time $0$ have laws singular with respect to $\W_+$.
+
+\subsection*{What is new}
+Burdzy and Scheutzow defined FBM, BBM, 2BM and decomposable processes~\cite[Definitions~2.1 and~2.2]{BS}. They proved
+that a strongly decomposable process whose blocks have finite mean length is a 2BM~\cite[Theorem~5.1]{BS}. In their
+Section~6 they constructed a process that is an FBM and a BBM but not a 2BM~\cite[Theorem~6.1]{BS}, and showed that
+an FBM need not have any random time at which the halves are independent and the future is a standard Brownian
+motion~\cite[Proposition~6.2(i)]{BS}. Problems~7.1--7.3 ask which additional independence turns an FBM into a 2BM. The
+following is new: the answers to Problems~7.1, 7.2 and~7.3; the sufficient condition of Theorem~\ref{thm:main}, which
+needs Brownian cuts but only one backward Brownian origin, and whose new ingredient is the simultaneous exceptional set of Lemmas~\ref{lem:exc}
+and~\ref{lem:Gamma}, which lets one backward Brownian origin control every earlier cut; the two constructions of Theorems~\ref{thm:72}
+and~\ref{thm:73}; and Proposition~\ref{prop:ac}. The example of~\cite[Section~6]{BS} has no Brownian cut~\cite[Proposition~6.2(i)]{BS}, so it does
+not meet the hypothesis of Theorem~\ref{thm:main}. The example of Theorem~\ref{thm:72} shows that independence at one
+cut cannot replace it. The final step from invariant sets to an exact shift (Proposition~\ref{prop:shift}) is, in
+substance, Thorisson's shift-coupling theorem~\cite{Thor96,Thor}; we include a self-contained proof of the direction
+we need. Problem~7.5 of~\cite{BS}, on putting a Brownian piece in front of a process whose law is absolutely continuous with
+respect to Wiener measure, is answered in~\cite{ShmPrefix}, by Rost's filling scheme and a criterion for a
+randomized forward shift. The paper~\cite{ShmPrefix} proves the exact shift for a law that is absolutely continuous with respect to
+$\W$; it does not treat cuts, decomposable processes or Problems~7.1--7.3. In the proof of Theorem~\ref{thm:main} the
+hypothesis of Proposition~\ref{prop:shift}, that the law of $\bar X$ charges no invariant $\W$-null set, is derived
+from Lemmas~\ref{lem:exc} and~\ref{lem:Gamma}.
+
+\subsection*{Idea of the proofs}
+For Theorem~\ref{thm:main}, let $N$ be a set of paths that is invariant under all shifts of the time origin and has
+probability zero under two-sided Wiener measure. Splice a given past with an independent Brownian future, and let
+$\gamma_N$ of the past be the probability that the result lies in $N$. We show that, along a two-sided Brownian path,
+$\gamma_N$ of the past vanishes at all times simultaneously (Lemma~\ref{lem:exc}). A backward Brownian origin $S$
+therefore makes $\gamma_N$ vanish at every earlier time. At a Brownian cut $C_n<S$ the probability that $X$ lies in $N$
+equals the mean of $\gamma_N$ of the past, which is then zero. So the law of $X$ gives zero mass to every such $N$. A
+matching lemma for countably many maps (Lemma~\ref{lem:match}) turns this into an exact shift.
+
+For Theorems~\ref{thm:72} and~\ref{thm:73} we glue a past and a future built from Brownian paths so that the result carries a
+mark at time $0$ which two-sided Brownian motion has at no time. In Theorem~\ref{thm:73} the mark is a sequence of
+sign agreements between increments in the block $[0,1]$ and increments at distances $4^j$ in the past. An observer far
+in the past sees only a few of them. In Theorem~\ref{thm:72} the mark is a common zero at time $0$ of two smooth
+Gaussian moving averages, one of the past and one of the future. An observer far in the past sees the whole future
+and part of the past. We average over the position of the observer and show, with a Rice formula, that the averaged
+law has a density close to $1$ in $L^2$. In both cases the matching lemma gives exact Brownian origins.
+
+Section~\ref{sec:conv} fixes the notation and the convention on random times; Remark~\ref{rem:conv} states where the answers depend on it. Section~\ref{sec:tools} proves the
+matching lemma and two auxiliary facts. Section~\ref{sec:71} proves Theorem~\ref{thm:main}, Corollary~\ref{cor:71} and
+Proposition~\ref{prop:ac}. Section~\ref{sec:73} proves Theorem~\ref{thm:73} and Section~\ref{sec:72} proves
+Theorem~\ref{thm:72}. The symbols are listed in Appendix~\ref{app:symbols}. Under the reading in which every random time, including the
+Brownian origins in the definitions of FBM and BBM and the origin of a 2BM, must be a function of the path, the
+answers to Problems~7.1--7.3 are not established here.
+
+\section{Paths, shifts and random times}\label{sec:conv}
+
+\subsection*{Paths and shifts}
+Let $\cC$ be the space of continuous $x:\R\to\R$ with $x(0)=0$, and $\cC_+$ the space of continuous $y:[0,\infty)\to\R$
+with $y(0)=0$. Both carry the topology of uniform convergence on compact sets. They are Polish spaces, and their Borel
+$\sigma$-fields are generated by the coordinates. For $t\in\R$ and $x\in\cC$ let
+\[
+\theta_tx(u)=x(t+u)-x(t),\qquad R_tx(u)=x(t+u)-x(t),\qquad L_tx(u)=x(t-u)-x(t),
+\]
+where $u\in\R$ in the first formula and $u\ge0$ in the other two. So $\theta_t$ moves the time origin to $t$, $R_tx\in\cC_+$
+is the future after $t$ and $L_tx\in\cC_+$ is the past before $t$, read backwards. We write $R=R_0$ and $L=L_0$. We
+have $\theta_s\theta_t=\theta_{s+t}$, and $\theta_0$ is the identity on $\cC$ because $x(0)=0$. The map $(t,x)\mapsto\theta_tx$ is continuous, because $x$ is
+uniformly continuous on compact sets. For $l,r\in\cC_+$ the \emph{splice} $l\sqcup r\in\cC$ is the path equal to $r(u)$
+for $u\ge0$ and to $l(-u)$ for $u\le0$. The maps $x\mapsto(Lx,Rx)$ and $(l,r)\mapsto l\sqcup r$ are inverse
+homeomorphisms between $\cC$ and $\cC_+\times\cC_+$, and $\theta_tx=L_tx\sqcup R_tx$. For $s\ge0$ and $y\in\cC_+$ let
+$\vartheta_sy(u)=y(s+u)-y(s)$, $u\ge0$. A direct computation gives
+\begin{equation}\label{eq:back}
+L_{t-s}x=\vartheta_s(L_tx)\qquad(s\ge0,\ t\in\R).
+\end{equation}
+The time reversal is $\varrho x(u)=x(-u)$; it satisfies $\varrho(l\sqcup r)=r\sqcup l$.
+
+Let $\W_+$ be Wiener measure on $\cC_+$, and let $\W$ be the law of $l\sqcup r$ when $l$ and $r$ are independent with
+law $\W_+$. This is two-sided Wiener measure. By independence and stationarity of Brownian increments, $\W$ is invariant
+under every $\theta_t$ and under $\varrho$, and for each fixed $t$ the paths $L_tx$ and $R_tx$ are independent with
+law $\W_+$ under $\W$. A Borel set $N\subseteq\cC$ is \emph{invariant} if $\theta_t^{-1}N=N$ for every $t\in\R$.
+
+For a continuous process $X$ put $\bar X=(X_t-X_0)_{t\in\R}$, a random element of $\cC$. For a random time $\tau$,
+$R_\tau\bar X=(X_{\tau+t}-X_\tau)_{t\ge0}$ and $L_\tau\bar X=(X_{\tau-t}-X_\tau)_{t\ge0}$. Thus $\tau$ is a
+backward Brownian origin if $L_\tau\bar X$ has law $\W_+$, it is a Brownian cut if $R_\tau\bar X$ has law $\W_+$ and is
+independent of $L_\tau\bar X$, and $X$ is a 2BM if and only if $\theta_H\bar X$ has law $\W$ for some random time $H$.
+Also, $\bar X\in N$ if and only if $\theta_\tau\bar X\in N$, for every invariant $N$ and every random time $\tau$.
+
+\subsection*{The convention on random times}
+
+\begin{definition}\label{def:conv}
+Let $X$ be defined on a probability space $(\Omega,\mathcal F,\Pp)$. An \emph{extension} is a product
+$(\Omega\times\Omega',\mathcal F\otimes\mathcal F',\Pp\otimes\Pp')$ on which $X$ is read on the first coordinate. A
+\emph{random time} for $X$ is a real random variable on some extension. In the definitions of FBM, BBM, 2BM and decomposable processes, and in the
+problems of~\cite[Section~7]{BS}, every random time is understood in this sense.
+\end{definition}
+
+Countably many random times, each given on its own extension, can be placed on one extension, the product of the
+extensions; this keeps the joint law of $X$ with each of them, and the joint law of any family given on a common
+extension. We always do so, and then speak of joint laws of several random times.
+
+Under this convention, whether a random time with a given property exists depends only on the law of $\bar X$, by the
+next lemma.
+
+\begin{lemma}\label{lem:rand}
+Let $\tau$ be a random time for $X$ and let $U$ be uniform on $[0,1]$ and independent of $X$. There is a Borel function
+$h:\cC\times[0,1]\to\R$ such that $(\bar X,h(\bar X,U))$ has the same law as $(\bar X,\tau)$. The same holds for a
+sequence $(\tau_n)_{n\ge1}$ of random times on a common extension: there are Borel $h_n$ such that
+$(\bar X,(h_n(\bar X,U))_n)$ has the law of $(\bar X,(\tau_n)_n)$.
+\end{lemma}
+
+\begin{proof}
+Let $\kappa(x,\cdot)$ be a regular conditional distribution of $\tau$ given $\bar X=x$; it exists because $\R$ is
+Polish (existence of regular conditional distributions~\cite{Kall}). Put $F(x,s)=\kappa(x,(-\infty,s])$, which is Borel in $x$ and right-continuous and nondecreasing in
+$s$, and $h(x,u)=\inf\{s\in\mathbb Q:F(x,s)\ge u\}$ for $0<u<1$, $h(x,u)=0$ otherwise. By right continuity,
+$\{s:F(x,s)\ge u\}$ is a closed half-line, so $h(x,u)\le s$ if and only if $F(x,s)\ge u$. Hence $h$ is Borel and
+$\Pp(h(\bar X,U)\le s\mid\bar X)=F(\bar X,s)$ for every $s$. This is the conditional law of $\tau$ given $\bar X$.
+For a sequence, let $\iota:\R^{\mathbb N}\to\R$ be a Borel isomorphism onto $\R$, which exists by Kuratowski's
+theorem because $\R^{\mathbb N}$ is an uncountable Polish space. Apply the first part to $\tau=\iota((\tau_n)_n)$, and
+let $h_n$ be the $n$-th coordinate of $\iota^{-1}\circ h$.
+\end{proof}
+
+\begin{remark}[Where the answers depend on the convention]\label{rem:conv}
+(a) Burdzy and Scheutzow do not define ``random time'', but their proofs use random times that are not shown to be
+functions of $X$. In the proof of~\cite[Theorem~5.1]{BS} the random time $\Theta$, from which the process is shown to
+have the law 2BM(0), is taken from~\cite[Lemma~11.7]{Kall} and is chosen so that ``it may depend on $\{S_n\}_{n\in
+\mathbb Z}$ but does not depend on $\{X_t\}_{t\in\R}$ in any other way''; it is not asserted to be a function of $X$.
+The same proof uses a uniform random variable $U_a$ on $[a,2a]$ independent of $X$. In~\cite[Definition~2.2]{BS} the
+times $T_k$ are stopping times for an arbitrary normal filtration $\mathcal F^k$, not necessarily that of $B^k$, and
+the shift $U$ is a random time. In the proof of~\cite[Theorem~3.3]{BS} the block lengths
+$T_k=\inf\{t\ge1:B^k_t-B^k_{t-1}=Y_k\}$ are defined through auxiliary random variables $Y_k$ independent of $B^k$.
+In the proof of~\cite[Theorem~5.3]{BS} the pieces are chosen by coins tossed ``independently of everything else''.
+In~\cite[Remark~7.6]{BS} the property that the block structure is a function of the path (``identifiable'') is
+introduced as an additional assumption.
+
+(b) Theorem~\ref{thm:main} and Corollary~\ref{cor:71} give a random time $H=h(\bar X,U)$ with $U$ uniform and
+independent of $X$. So they hold also under the stricter reading in which random times must be defined on the space of
+$X$, provided that this space carries a uniform random variable independent of $X$. We do not decide whether $H$ can be
+chosen measurable with respect to $X$ alone.
+
+(c) In Theorems~\ref{thm:72} and~\ref{thm:73} we construct, on one probability space, the process $X$ and all its
+forward (and, in Theorem~\ref{thm:72}, backward) Brownian origins; the origins are functions of $X$ and of a sequence
+of independent uniform random variables. In Theorem~\ref{thm:73} the times $S=0$ and $T=1$ are deterministic; in
+Theorem~\ref{thm:72} the cut $T=0$ is deterministic. The conclusion that $X$ is not a 2BM
+excludes random times on every extension of this space. So both counterexamples hold under
+Definition~\ref{def:conv} and also under the stricter reading of~(b). If one requires the Brownian origins in the
+definitions of FBM and BBM to be functions of $X$ alone, our constructions do not apply, and Problems~7.2 and~7.3 are
+not settled here under that reading. Problem~7.1 is still answered by Corollary~\ref{cor:71} under that reading if
+the two-sided origin $H$ may use a uniform variable independent of $X$, since restricting the origins in the
+hypotheses only strengthens the hypotheses; it is not settled if $H$ must also be a function of $X$.
+\end{remark}
+
+\section{Tools}\label{sec:tools}
+
+The following lemma turns approximate statements about averages into an exact choice of origin. For the powers of an
+invertible measure-preserving map and a target absolutely continuous with respect to the invariant law, a result of
+this kind, with an exact criterion, is~\cite[Theorem~2.1]{ShmPrefix}, proved by Rost's filling scheme. With it we give a
+self-contained proof of the direction of Thorisson's shift-coupling theorem that we need (Remark~\ref{rem:thor}).
+
+\begin{lemma}[Matching]\label{lem:match}
+Let $(\Omega,\mathcal F,\Pp)$ be a probability space, $(E,\mathcal E)$ a measurable space, $\pi$ a probability measure on
+$E$, $k_0$ an integer, and $Y_k:\Omega\to E$ measurable maps for $k\ge k_0$. Assume:
+\begin{enumerate}
+\item[(i)] the law $\Pp\circ Y_k^{-1}$ is absolutely continuous with respect to $\pi$ for every $k\ge k_0$;
+\item[(ii)] for every $A\in\mathcal E$, $\frac1n\sum_{k=n}^{2n-1}\1_A(Y_k)\to\pi(A)$ in $L^1(\Pp)$ as $n\to\infty$.
+\end{enumerate}
+Then there are measurable $p_k:\Omega\to[0,1]$, $k\ge k_0$, with $\sum_kp_k=1$ almost surely and
+$\sum_k\E[p_k\1_A(Y_k)]=\pi(A)$ for every $A\in\mathcal E$. Let $U$ be uniform on $[0,1]$ and independent of
+$\mathcal F$, and let $K=\min\{k\ge k_0:\sum_{j=k_0}^kp_j\ge U\}$. Then $K$ is almost surely finite and $Y_K$ has law
+$\pi$.
+\end{lemma}
+
+\begin{proof}
+For finite measures $\alpha,\beta$ on $E$ write $\alpha\wedge\beta$ for the measure with density
+$\min(d\alpha/d\lambda,d\beta/d\lambda)$ with respect to $\lambda=\alpha+\beta$; it does not depend on the choice of
+dominating measure. Put $s_{k_0-1}=1$ and $\tau_{k_0-1}=\pi$. For $k\ge k_0$ define recursively
+\[
+\rho_k=(s_{k-1}\Pp)\circ Y_k^{-1},\qquad m_k=\rho_k\wedge\tau_{k-1},\qquad h_k=\frac{dm_k}{d\rho_k}\in[0,1],
+\]
+\[
+p_k=s_{k-1}h_k(Y_k),\qquad s_k=s_{k-1}-p_k=s_{k-1}\bigl(1-h_k(Y_k)\bigr),\qquad \tau_k=\tau_{k-1}-m_k .
+\]
+Here $s_{k-1}\Pp$ is the measure with density $s_{k-1}$, and $h_k$ exists since $m_k\le\rho_k$. By induction
+$0\le s_k\le1$ and $\tau_k\ge0$. The image of $p_k\Pp$ under $Y_k$ is $h_k\rho_k=m_k$. Hence $\E s_k=\E
+s_{k-1}-m_k(E)$ and $\tau_k(E)=\tau_{k-1}(E)-m_k(E)$, so $\E s_k=\tau_k(E)$ for all $k$.
+
+The functions $s_k$ decrease to a limit $s_\infty$, and the measures $\tau_k$ decrease setwise to a measure
+$\tau_\infty\le\pi$. Let $c=\E s_\infty=\tau_\infty(E)$. We claim $c=0$. Write $\sigma=s_\infty\Pp$. Fix $k$, and let
+$\lambda=\rho_k+\tau_{k-1}$, $f_1=d\rho_k/d\lambda$, $f_2=d\tau_{k-1}/d\lambda$. Then $h_kf_1=\min(f_1,f_2)$
+$\lambda$-almost everywhere. So the image of $s_k\Pp$ under $Y_k$, which is $(1-h_k)\rho_k$, has density
+$f_1-\min(f_1,f_2)$, and $\tau_k$ has density $f_2-\min(f_1,f_2)$. The product of these densities is zero, so the two
+measures are mutually singular. Since $\sigma\le s_k\Pp$ and $\tau_\infty\le\tau_k$, the image $\sigma\circ Y_k^{-1}$ is
+singular to $\tau_\infty$ for every $k\ge k_0$. Let $D=d\tau_\infty/d\pi$ and $A=\{D>0\}$. Fix $k$ and choose
+$B\in\mathcal E$ with $\sigma(Y_k\in B)=0$ and $\tau_\infty(E\setminus B)=0$. Then $\int_{A\setminus B}D\,d\pi=0$, so
+$\pi(A\setminus B)=0$, and by~(i) $\sigma(Y_k\in A\setminus B)=0$. Hence $\E[s_\infty\1_A(Y_k)]=0$ for every $k$. By~(ii)
+and $0\le s_\infty\le1$,
+\[
+0=\E\Bigl[s_\infty\frac1n\sum_{k=n}^{2n-1}\1_A(Y_k)\Bigr]\longrightarrow\pi(A)\,\E s_\infty=c\,\pi(A).
+\]
+If $c>0$, then $\pi(A)=0$, so $\tau_\infty(E)=\int_AD\,d\pi=0$, that is $c=0$, a contradiction. Thus $c=0$.
+
+Since $\sum_{j=k_0}^kp_j=1-s_k$ and $\E s_\infty=0$, we get $\sum_kp_k=1$ almost surely. Also
+$\sum_k\E[p_k\1_A(Y_k)]=\sum_km_k(A)=\pi(A)-\tau_\infty(A)=\pi(A)$. Given $\mathcal F$, the event $\{K=k\}$ has
+conditional probability $p_k$, so $K<\infty$ almost surely and $\Pp(Y_K\in A)=\sum_k\E[p_k\1_A(Y_k)]=\pi(A)$.
+\end{proof}
+
+\begin{lemma}[Window approximation]\label{lem:window}
+Let $f$ be a Borel function on $\cC_+$ with $|f|\le c$, and let $\delta>0$. There are an integer $m\ge1$ and a Borel function $f'$
+with $|f'|\le c$, such that $f'(y)$ depends only on $(y(u))_{0\le u\le m}$ and $\W_+|f-f'|<\delta$. The same holds on
+$\cC$ with $\W$ and the window $[-m,m]$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal G_m$ be the $\sigma$-field generated by $y(u)$, $0\le u\le m$. These $\sigma$-fields increase and
+generate the Borel $\sigma$-field. By the martingale convergence theorem~\cite{Kall},
+$\E_{\W_+}[f\mid\mathcal G_m]\to f$ in $L^1(\W_+)$. A version of $\E_{\W_+}[f\mid\mathcal G_m]$ bounded by $c$ is a
+Borel function of $(y(u))_{u\le m}$. The proof on $\cC$ is the same.
+\end{proof}
+
+\begin{lemma}[Window averages]\label{lem:lln}
+Let $f$ be a Borel function on $\cC$ with $|f|\le c$. Then
+$\frac1n\sum_{k=n}^{2n-1}f(\theta_{-k}x)\to\W(f)$ in $L^1(\W)$. If $\mu\ll\W$, the convergence also holds in
+$L^1(\mu)$.
+\end{lemma}
+
+\begin{proof}
+First let $f$ depend only on $x$ on $[-m,m]$. Then $f(\theta_{-k}x)$ depends only on the increments of $x$ on
+$[-k-m,-k+m]$. Under $\W$ these variables have mean $\W(f)$, by invariance, and two of them with $|k-k'|>2m$ are
+independent. So the variance of the average is at most $(4m+1)c^2/n$, and the average converges in $L^2(\W)$. For
+general $f$ and $\delta>0$ take $f'$ from Lemma~\ref{lem:window}. By invariance,
+$\E_\W\bigl|\frac1n\sum_k(f-f')(\theta_{-k}x)\bigr|\le\W|f-f'|<\delta$ and $|\W(f)-\W(f')|<\delta$. So the
+$L^1(\W)$-distance of the average of $f$ to $\W(f)$ is eventually below $3\delta$. Convergence in $L^1(\W)$ implies
+convergence in $\W$-probability, hence in $\mu$-probability when $\mu\ll\W$; since the averages are bounded by $c$, it
+implies convergence in $L^1(\mu)$.
+\end{proof}
+
+\section{Brownian cuts and a backward Brownian origin}\label{sec:71}
+
+Throughout this section $N\subseteq\cC$ is an invariant Borel set with $\W(N)=0$. For $l\in\cC_+$ put
+\[
+\gamma_N(l)=\W_+\{r\in\cC_+:\ l\sqcup r\in N\}.
+\]
+This is the probability that $l$, used as a past, followed by an independent Brownian future, gives a path in $N$. It is a
+Borel function of $l$ by Fubini's theorem, since the splice is continuous.
+
+\begin{lemma}[Simultaneous exceptional set]\label{lem:exc}
+There is a Borel set $A\subseteq\cC$ with $\W(A)=0$ such that $\gamma_N(L_tx)=0$ for every $t\in\R$ and every
+$x\notin A$.
+\end{lemma}
+
+\begin{proof}
+Let $G\supseteq N$ be open. For $t\in\R$ and $l\in\cC_+$ put
+\[
+H_G(t,l)=\W_+\{r:\ \theta_{-t}(l\sqcup r)\in G\}.
+\]
+\emph{Step 1: $H_G\ge\gamma_N$.} If $l\sqcup r\in N$, then $\theta_{-t}(l\sqcup r)\in N\subseteq G$ by invariance. So
+$H_G(t,l)\ge\gamma_N(l)$ for all $(t,l)$.
+
+\emph{Step 2: $H_G$ is lower semicontinuous.} The map $(t,l,r)\mapsto\theta_{-t}(l\sqcup r)$ is continuous. If
+$(t_j,l_j)\to(t,l)$, then $\1_G(\theta_{-t}(l\sqcup r))\le\liminf_j\1_G(\theta_{-t_j}(l_j\sqcup r))$ for every $r$,
+because $G$ is open. Fatou's lemma gives $H_G(t,l)\le\liminf_jH_G(t_j,l_j)$. In particular $H_G$ is Borel.
+
+\emph{Step 3: conditional probabilities.} Let $\mathcal F_t$ be the $\sigma$-field on $\cC$ generated by $L_tx$, the
+increments of $x$ up to time $t$. By~\eqref{eq:back}, $L_sx$ is a function of $L_tx$ for $s\le t$, so
+$\mathcal F_s\subseteq\mathcal F_t$. Fix a deterministic $t$. Under $\W$, $L_tx$ and $R_tx$ are independent,
+$R_tx$ has law $\W_+$, and $x=\theta_{-t}\theta_tx=\theta_{-t}(L_tx\sqcup R_tx)$. Hence
+$\W(x\in G\mid\mathcal F_t)=H_G(t,L_tx)$ almost surely.
+
+\emph{Step 4: a maximal inequality.} Fix $c>0$ and let $A_{G,c}$ be the set of $x$ such that $H_G(q,L_qx)>c$ for some
+rational $q$; it is Borel. For rationals $q_1<\dots<q_m$ the variables $M_i=H_G(q_i,L_{q_i}x)$ form a nonnegative
+martingale under $\W$ by Step~3, with $\E M_m=\W(G)$. Doob's maximal inequality~\cite{Kall} gives
+$\W(\max_iM_i>c)\le\W(G)/c$. Letting the finite set increase to all rationals, $\W(A_{G,c})\le\W(G)/c$.
+
+\emph{Step 5: all real times.} Let $x\in\cC$ and suppose $\gamma_N(L_tx)>c$ for some real $t$. The map $t\mapsto L_tx$
+is continuous, so by Step~2 the function $s\mapsto H_G(s,L_sx)$ is lower semicontinuous, and by Step~1 it exceeds $c$
+at $t$. The set where it exceeds $c$ is therefore open and nonempty, and it contains a rational. So $x\in A_{G,c}$.
+
+\emph{Step 6.} Since $\W$ is a Borel probability measure on a metric space, there are open sets $G_j\supseteq N$ with
+$\W(G_j)<1/j^2$. Put $A=\bigcup_{i\ge1}\bigcap_{j\ge1}A_{G_j,1/i}$. It is Borel, and
+$\W(\bigcap_jA_{G_j,1/i})\le\inf_j i/j^2=0$, so $\W(A)=0$. If $x\notin A$, then for every $i$ there is $j$ with
+$x\notin A_{G_j,1/i}$, so $\gamma_N(L_tx)\le1/i$ for all $t$ by Step~5. Hence $\gamma_N(L_tx)=0$ for all $t$.
+\end{proof}
+
+\begin{lemma}\label{lem:Gamma}
+There is a Borel set $\Gamma\subseteq\cC_+$ with $\W_+(\Gamma)=0$ such that $\gamma_N(\vartheta_sl)=0$ for every
+$s\ge0$ and every $l\notin\Gamma$.
+\end{lemma}
+
+\begin{proof}
+Let $A$ be as in Lemma~\ref{lem:exc} and $\Gamma=\{l:\W_+\{r:l\sqcup r\in A\}>0\}$. It is Borel by Fubini's theorem, and
+$\int\W_+\{r:l\sqcup r\in A\}\,\W_+(dl)=\W(A)=0$, so $\W_+(\Gamma)=0$. If $l\notin\Gamma$, choose $r$ with $x=l\sqcup
+r\notin A$. Then $Lx=l$, and~\eqref{eq:back} with $t=0$ gives $L_{-s}x=\vartheta_sl$. So
+$\gamma_N(\vartheta_sl)=\gamma_N(L_{-s}x)=0$ for all $s\ge0$.
+\end{proof}
+
+The next proposition is the step from invariant sets to an exact shift.
+
+\begin{proposition}\label{prop:shift}
+Let $X$ be a continuous process, and suppose that $\Pp(\bar X\in N)=0$ for every invariant Borel set $N$ with
+$\W(N)=0$. Let $U$ be uniform on $[0,1]$ and independent of $X$. Then there is a Borel function $h$ such that
+$H=h(\bar X,U)$ satisfies: $\theta_H\bar X$ has law $\W$. In particular $X$ is a 2BM.
+\end{proposition}
+
+Once Step~1 of the proof below shows that $\theta_V\bar X$ has a law absolutely continuous with respect to $\W$, the
+conclusion also follows from~\cite[Theorem~2.1]{ShmPrefix}, applied to the unit shift, which is ergodic under $\W$,
+together with a transfer of the resulting coupling to an extension of the space of $X$.
+
+\begin{proof}
+Write $U$ through its binary digits as two independent uniform variables $U'$ and $U''$, and let $V=\Phi^{-1}(U')$, a
+standard normal variable independent of $X$; here $\Phi$ is the standard normal distribution function. Let $\mu'$ be the
+law of $\theta_V\bar X$.
+
+\emph{Step 1: $\mu'\ll\W$.} Let $B\subseteq\cC$ be Borel with $\W(B)=0$, and let
+$N_B=\{x:\int_\R\1_B(\theta_tx)\,dt>0\}$. It is Borel, since $(t,x)\mapsto\1_B(\theta_tx)$ is Borel. It is invariant,
+since $\int\1_B(\theta_t\theta_sx)\,dt=\int\1_B(\theta_{t+s}x)\,dt$. By Fubini's theorem and invariance of $\W$,
+$\E_\W\int\1_B(\theta_tx)\,dt=\int\W(B)\,dt=0$, so $\W(N_B)=0$. By hypothesis $\bar X\notin N_B$ almost surely. Hence,
+with $\varphi$ the standard normal density,
+\[
+\Pp(\theta_V\bar X\in B)=\E\int_\R\varphi(v)\1_B(\theta_v\bar X)\,dv=0 .
+\]
+
+\emph{Step 2: matching.} Apply Lemma~\ref{lem:match} on the space carrying $(\bar X,V)$, with $E=\cC$, $\pi=\W$,
+$k_0=0$ and $Y_k=\theta_{-k}\theta_V\bar X$. If $\W(B)=0$ then $\W(\theta_{-k}^{-1}B)=0$ by invariance, so
+$\Pp(Y_k\in B)=\mu'(\theta_{-k}^{-1}B)=0$ by Step~1; this is~(i). Condition~(ii) is Lemma~\ref{lem:lln} applied to
+$f=\1_A$, for a Borel set $A\subseteq\cC$, and $\mu=\mu'$. Lemma~\ref{lem:match}, with $U''$ in the role of $U$, gives an index $K$, a function of
+$(\bar X,V,U'')$, such that $Y_K=\theta_{V-K}\bar X$ has law $\W$. Put $H=V-K$.
+\end{proof}
+
+\begin{remark}\label{rem:thor}
+Proposition~\ref{prop:shift} is, in substance, the shift-coupling theorem of Thorisson for a group acting
+measurably~\cite{Thor96} (see also~\cite{Thor}); the same equivalence, in a forward form with a shift by a
+nonnegative integer, is used in~\cite{ShmPrefix}. For the real line acting by $\theta_t$ it says that the laws of two
+random fields admit a shift-coupling, that is, a coupling $(\hat X,\hat Y)$ and a random time $T$ with
+$\theta_T\hat X=\hat Y$, if and only if they agree on the invariant $\sigma$-field. Under $\W$ every invariant set has
+probability $0$ or $1$, because $\theta_1$ acts on the independent unit blocks of $x$ as a Bernoulli shift, which is
+mixing. So the hypothesis of Proposition~\ref{prop:shift} says exactly that the law of $\bar X$ agrees with $\W$ on the
+invariant $\sigma$-field: if $\W(N)=1$, then the complement of $N$ is an invariant $\W$-null set. The proof above,
+through Lemmas~\ref{lem:match} and~\ref{lem:lln}, is a self-contained proof of the direction of this theorem that we
+need.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $N$ be an invariant Borel set with $\W(N)=0$, and let $\Gamma$ be as in Lemma~\ref{lem:Gamma}. Since $L_S\bar X$
+has law $\W_+$, almost surely $L_S\bar X\notin\Gamma$. Fix $n$. On the event $\{C_n\le S\}$, \eqref{eq:back} gives
+$L_{C_n}\bar X=\vartheta_{S-C_n}(L_S\bar X)$, so $\gamma_N(L_{C_n}\bar X)=0$ almost surely on this event. Since $N$ is
+invariant, $\bar X\in N$ if and only if $\theta_{C_n}\bar X=L_{C_n}\bar X\sqcup R_{C_n}\bar X\in N$. The two halves are
+independent and $R_{C_n}\bar X$ has law $\W_+$, so by Fubini's theorem
+\[
+\Pp(\bar X\in N)=\E\bigl[\gamma_N(L_{C_n}\bar X)\bigr]\le\Pp(C_n>S).
+\]
+As $n\to\infty$, $C_n\to-\infty$ almost surely while $S$ is finite, so the right side tends to $0$. Thus
+$\Pp(\bar X\in N)=0$, and Proposition~\ref{prop:shift} gives $H$.
+\end{proof}
+
+For Corollary~\ref{cor:71} we recall~\cite[Definition~2.2]{BS}. For each $k\in\mathbb Z$, $B^k$ is a Brownian motion
+for a normal filtration $\mathcal F^k$ and $T_k$ is an $\mathcal F^k$-stopping time. The \emph{pieces}
+$P_k=(T_k,(B^k_{t\wedge T_k})_{t\ge0})$, $k\in\mathbb Z$, are independent, and almost surely $0\le T_k<\infty$,
+$\sum_{k\ge1}T_k=\infty$ and $\sum_{k\le-1}T_k=\infty$. Let $S_0=0$ and $S_{k+1}-S_k=T_k$, and let $Y$ be the
+continuous process with $Y_0=0$ and $Y_{S_k+t}-Y_{S_k}=B^k_t$ for $t\in[0,T_k]$, $k\in\mathbb Z$. A process $X$ is
+decomposable if $(X_{U+t}-X_U)_{t\in\R}$ is such a process $Y$ for some random time $U$.
+
+\begin{lemma}[Concatenation]\label{lem:concat}
+Let $P_k=(T_k,(B^k_{t\wedge T_k})_{t\ge0})$, $k\ge0$, be independent pieces as above with $\sum_{k\ge0}T_k=\infty$
+almost surely. Then their concatenation $Z$, defined by $Z_0=0$ and $Z_{\Sigma_k+t}-Z_{\Sigma_k}=B^k_t$ for
+$t\in[0,T_k]$, where $\Sigma_k=\sum_{j<k}T_j$, is a standard Brownian motion.
+\end{lemma}
+
+\begin{proof}
+For a finite list of pieces and a path $\beta\in\cC_+$, let $\mathrm{cat}(P_0,\dots,P_{m-1};\beta)$ be the path that
+follows the pieces in order and then continues with the increments of $\beta$; this map is Borel. Let $\beta$ be a
+standard Brownian motion independent of all pieces, on an extension, and $Z^{(m)}=\mathrm{cat}(P_0,\dots,P_{m-1};\beta)$.
+We show by induction that $Z^{(m)}$ is a standard Brownian motion. For $m=0$ it is $\beta$. By the strong Markov
+property~\cite{Kall}, $\beta^m=(B^m_{T_m+t}-B^m_{T_m})_{t\ge0}$ is a standard Brownian motion independent of
+$\mathcal F^m_{T_m}$, and $P_m$ is $\mathcal F^m_{T_m}$-measurable. So $(P_m,\beta^m)$ has the same law as
+$(P_m,\beta)$, and $\mathrm{cat}(P_m;\beta)$ has the law of $\mathrm{cat}(P_m;\beta^m)=B^m$, which is $\W_+$. The pair
+$(P_m,\beta)$ is independent of $(P_0,\dots,P_{m-1})$. Hence
+$Z^{(m+1)}=\mathrm{cat}(P_0,\dots,P_{m-1};\mathrm{cat}(P_m;\beta))$ has the same law as
+$\mathrm{cat}(P_0,\dots,P_{m-1};\beta)=Z^{(m)}$. Finally $Z=Z^{(m)}$ on $[0,\Sigma_m]$ and $\Sigma_m\to\infty$ almost
+surely. For fixed times $u_1,\dots,u_r$, $\Pp(Z_{u_i}\ne Z^{(m)}_{u_i}\text{ for some }i)\le\Pp(\Sigma_m<\max_iu_i)\to0$.
+So $Z$ has the finite-dimensional laws of Brownian motion, and it is continuous.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:71}]
+Let $X$ be decomposable, with $U$ and $Y=(X_{U+t}-X_U)_{t\in\R}$ as above, and let $C_n=U+S_{-n}$ for $n\ge1$. Since
+$S_{-n}=-\sum_{k=-n}^{-1}T_k\to-\infty$, $C_n\to-\infty$ almost surely. The future $R_{C_n}\bar X=R_{S_{-n}}Y$ is the
+concatenation of the pieces $P_k$, $k\ge-n$, and is a standard Brownian motion by Lemma~\ref{lem:concat}. The past
+$L_{C_n}\bar X=L_{S_{-n}}Y$ is determined by the pieces $P_k$, $k<-n$, because $\sum_{k<-n}T_k=\infty$. So the two halves
+are independent and each $C_n$ is a Brownian cut. A BBM has a backward Brownian origin: if $(X_{-t})_{t\in\R}$ is an FBM
+with origins $S''_n$, then $S=-S''_0$ satisfies $L_S\bar X=R_{S''_0}(\overline{\varrho X})$, which has law $\W_+$.
+Theorem~\ref{thm:main} applies.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ac}]
+(a) Let $N$ be invariant with $\W(N)=0$, and let $\Gamma$ be as in Lemma~\ref{lem:Gamma}. Let $S''_n$ be FBM origins of
+$(X_{-t})_{t\in\R}$ and $S'_n=-S''_n$. Then $L_{S'_n}\bar X$ has law $\W_+$ and $S'_n\to+\infty$ almost surely as $n\to-\infty$. So
+almost surely $L_{S'_n}\bar X\notin\Gamma$ for all $n$, and $S'_n\ge T$ for some $n$. For such $n$,
+$L_T\bar X=\vartheta_{S'_n-T}(L_{S'_n}\bar X)$ by~\eqref{eq:back}, so $\gamma_N(L_T\bar X)=0$ almost surely. Let
+$\lambda$ and $\nu$ be the laws of $L_T\bar X$ and $R_T\bar X$. For $\lambda$-almost every $l$ we have
+$\W_+\{r:l\sqcup r\in N\}=0$, hence $\nu\{r:l\sqcup r\in N\}=0$ because $\nu\ll\W_+$. By independence of the halves,
+$\Pp(\bar X\in N)=\Pp(\theta_T\bar X\in N)=\int\nu\{r:l\sqcup r\in N\}\,\lambda(dl)=0$. Proposition~\ref{prop:shift}
+shows that $X$ is a 2BM.
+
+(b) The process $X'_t=X_{-t}$ is a BBM. At the time $-T$ its halves are $R_{-T}\overline{X'}=L_T\bar X$ and
+$L_{-T}\overline{X'}=R_T\bar X$; they are independent and the first has a law absolutely continuous with respect to
+$\W_+$. By~(a), $\theta_{H'}\overline{X'}$ has law $\W$ for some $H'$. Since $\W$ is invariant under $\varrho$ and
+$\varrho\theta_{H'}\overline{X'}=\theta_{-H'}\bar X$, the time $H=-H'$ makes $X$ a 2BM.
+\end{proof}
+
+\section{One backward Brownian origin and one Brownian cut}\label{sec:73}
+
+\subsection*{Blocks, lanes and sign flips}
+Let $\mathcal B$ be the space of continuous $b:[0,1]\to\R$ with $b(0)=0$, and $\W_1$ Wiener measure on it. For
+$x\in\cC$ and $k\in\mathbb Z$ the \emph{block} $\beta_k(x)\in\mathcal B$ is $u\mapsto x(k+u)-x(k)$. The path $x$ is the
+concatenation of its blocks, and under $\W$ the blocks are independent with law $\W_1$. For a path $z$ and an interval
+$I=[p,p+d]$ write $\Delta_Iz=z(p+d)-z(p)$, and $t+I=[t+p,t+p+d]$. For $j\ge1$ let
+\[
+c_j=\frac18\Bigl(1-\frac1j\Bigr),\qquad d_j=\frac1{16j(j+1)},\qquad I_j=[c_j,c_j+d_j],\qquad J_j=\tfrac12+I_j .
+\]
+Since $c_{j+1}-c_j=2d_j$, the \emph{receivers} $I_j$ lie in $[0,\frac18]$ and the gap between $I_j$ and $I_{j+1}$ is
+$d_j$. The \emph{senders} $J_j$ lie in $[\frac12,\frac58]$. All these intervals are pairwise disjoint. Lane $j$ links
+the receiver $I_j$ of a block with the sender $J_j$ of the block $4^j$ units earlier.
+
+For $b\in\mathcal B$ and $\eta\in\{-1,1\}^{\mathbb N}$ define
+\[
+\Phi_\eta b(u)=b(u)+\sum_{j\ge1}(\eta_j-1)\bigl(b(c_j\vee(u\wedge(c_j+d_j)))-b(c_j)\bigr),\qquad u\in[0,1],
+\]
+whenever the series converges uniformly. On $I_j$ this multiplies the increments of $b$ by $\eta_j$, and elsewhere it
+only adds constants. Let $\mathrm{sgn}\,z\in\{-1,0,1\}$ be the sign of $z$.
+
+\begin{lemma}\label{lem:flip}
+Let $b$ have law $\W_1$ and let $\eta_1,\eta_2,\dots$ be independent fair signs, independent of $b$. Then almost surely
+the series defining $\Phi_\eta b$ converges uniformly, $\Phi_\eta b$ has law $\W_1$, and
+$\Delta_{I_j}\Phi_\eta b=\eta_j\Delta_{I_j}b$ for every $j$.
+\end{lemma}
+
+\begin{proof}
+Write $\Delta_j=\Delta_{I_j}b$ and $\xi_j(u)=b(c_j\vee(u\wedge(c_j+d_j)))-b(c_j)$, which is $0$ for $u\le c_j$ and
+$\Delta_j$ for $u\ge c_j+d_j$. The variables $(\eta_j-1)\Delta_j$ are independent with mean $0$ and variance $2d_j$,
+and $\sum_jd_j<\infty$. So $\sum_j(\eta_j-1)\Delta_j$ converges almost surely, by Kolmogorov's criterion for series of independent centered
+variables with summable variances~\cite{Kall}. For $m\ge1$ and $u\in[0,1]$,
+at most one $\xi_j(u)$ with $j>m$ is neither $0$ nor $\Delta_j$, so
+\[
+\sup_u\Bigl|\sum_{j>m}(\eta_j-1)\xi_j(u)\Bigr|\le\sup_{M>m}\Bigl|\sum_{j=m+1}^M(\eta_j-1)\Delta_j\Bigr|
++2\sup_{j>m}\ \sup_{u\in I_j}|b(u)-b(c_j)| .
+\]
+The first term tends to $0$ as $m\to\infty$ because the series converges. The second tends to $0$ because $b$ is
+uniformly continuous and the length of $I_j$ tends to $0$. So the partial sums $\Phi^{(m)}$ converge uniformly and the
+limit is continuous. Let $\zeta_j=(b(c_j+v)-b(c_j))_{0\le v\le d_j}$. The processes $\zeta_1,\dots,\zeta_m$ and the
+increments of $b$ off $I_1\cup\dots\cup I_m$ are independent, and $b$ is a Borel function of them. The partial sum
+$\Phi^{(m)}$ is the same function with $\zeta_j$ replaced by $\eta_j\zeta_j$ for $j\le m$, and
+$(\eta_1\zeta_1,\dots,\eta_m\zeta_m)$ has the law of $(\zeta_1,\dots,\zeta_m)$ and is independent of the rest. So
+$\Phi^{(m)}$ has law $\W_1$, and so does its uniform limit. Finally all terms with $j'\ne j$ are constant on $I_j$, so
+$\Delta_{I_j}\Phi_\eta b=\Delta_j+(\eta_j-1)\Delta_j$.
+\end{proof}
+
+\subsection*{The construction}
+Let $b_k$, $k\in\mathbb Z$, be independent with law $\W_1$. Almost surely all increments $\Delta_{I_j}b_k$ and
+$\Delta_{J_j}b_k$ are nonzero. Put
+\[
+\varepsilon_j=\mathrm{sgn}\,\Delta_{J_j}b_{-4^j},\qquad s_j=\mathrm{sgn}\,\Delta_{I_j}b_0,\qquad\eta_j=\varepsilon_js_j
+\qquad(j\ge1),
+\]
+and let $\beta_0=\Phi_\eta b_0$ and $\beta_k=b_k$ for $k\ne0$. Let $X$ be the continuous process with $X_0=0$ whose
+blocks are $\beta_k$, $k\in\mathbb Z$, and let $\mathbf Q_1$ be its law on $\cC$. The signs $\varepsilon_j$ come from
+distinct blocks $b_{-4^j}$, so they are independent fair signs, independent of $b_0$. Given $b_0$, the signs
+$\eta_j=\varepsilon_js_j$ are therefore independent and fair. Thus $\eta$ is a sequence of independent fair signs
+independent of $b_0$, and $\beta_0$ has law $\W_1$ by Lemma~\ref{lem:flip}. Moreover
+\begin{equation}\label{eq:mark}
+\Delta_{I_j}\beta_0=\eta_j\Delta_{I_j}b_0=\varepsilon_js_j\cdot s_j|\Delta_{I_j}b_0|=\varepsilon_j|\Delta_{I_j}b_0|,
+\qquad\Delta_{J_j}\beta_{-4^j}=\varepsilon_j|\Delta_{J_j}b_{-4^j}|,
+\end{equation}
+so $\Delta_{I_j}\beta_0\cdot\Delta_{J_j}\beta_{-4^j}>0$ for every $j\ge1$: in block $0$ every receiver has the sign of
+its sender.
+
+\begin{lemma}\label{lem:73basic}
+(a) $(X_{-t})_{t\ge0}$ is a standard Brownian motion. (b) $(X_{1+t}-X_1)_{t\ge0}$ is a standard Brownian motion
+independent of $(X_{1-t}-X_1)_{t\ge0}$.
+\end{lemma}
+
+\begin{proof}
+(a) $LX$ is a fixed Borel function of the blocks $\beta_k=b_k$, $k\le-1$, which are independent with law $\W_1$. Under
+$\W$, $Lx$ is the same function of independent blocks with law $\W_1$, and it has law $\W_+$. (b) $R_1X$ is the
+concatenation of the blocks $b_k$, $k\ge1$, so it has law $\W_+$. $L_1X$ is a function of $\beta_0$ and of the blocks
+$b_k$, $k\le-1$, which are functions of $(b_k)_{k\le0}$, independent of $(b_k)_{k\ge1}$.
+\end{proof}
+
+\subsection*{Exact forward Brownian origins}
+For an integer $k\ge1$ let $F_k(x)=R_{-k}x\in\cC_+$. Block $i\ge0$ of $y=F_k(x)$ is block $i-k$ of $x$. Let
+$n(k)=\max\{j\ge0:4^j\le k\}$ and
+\[
+D_k(y)=2^{n(k)}\prod_{j=1}^{n(k)}\1\bigl\{\mathrm{sgn}\,\Delta_{k+I_j}y=\mathrm{sgn}\,\Delta_{k-4^j+J_j}y\bigr\}.
+\]
+In $y=F_k(X)$, the interval $k+I_j$ is the receiver of lane $j$ in block $0$ of $X$, and $k-4^j+J_j$ is its sender,
+for $4^j\le k$.
+
+\begin{lemma}\label{lem:Dk}
+Under $\mathbf Q_1$ the law of $F_k(x)$ is $D_k\,\W_+$.
+\end{lemma}
+
+\begin{proof}
+Let $n=n(k)$ and let $\mathcal G=(b_{-k},\dots,b_{-1})$. The signs $\varepsilon_j$, $j\le n$, are functions of
+$\mathcal G$; the signs $\varepsilon_j$, $j>n$, are functions of blocks before $-k$, so they are independent of
+$(\mathcal G,b_0,b_1,b_2,\dots)$. Compare with the following: let $b$ have law $\W_1$, and let $\tilde\rho_j$, $j\le n$,
+and $\tilde\varepsilon_j$, $j>n$, be independent fair signs, all independent. Put $\tilde\eta_j=\tilde\rho_j\,
+\mathrm{sgn}\,\Delta_{I_j}b$ for $j\le n$, $\tilde\eta_j=\tilde\varepsilon_j\,\mathrm{sgn}\,\Delta_{I_j}b$ for $j>n$, and
+$\tilde\beta=\Phi_{\tilde\eta}b$. As above, $\tilde\eta$ is a sequence of independent fair signs independent of $b$, so
+$\tilde\beta$ has law $\W_1$, and $\mathrm{sgn}\,\Delta_{I_j}\tilde\beta=\tilde\rho_j$ for $j\le n$. Since
+$\tilde\rho$ is independent of $(b,\tilde\varepsilon)$, the conditional law of $\tilde\beta$ given
+$\tilde\rho=(\varepsilon_j)_{j\le n}$ is the conditional law of $\beta_0$ given $\mathcal G$. Each value of
+$\tilde\rho$ has probability $2^{-n}$, so for Borel $F\subseteq\mathcal B$,
+\[
+\Pp(\beta_0\in F\mid\mathcal G)=2^n\,\W_1\bigl(F\cap\{\mathrm{sgn}\,\Delta_{I_j}=\varepsilon_j,\ j\le n\}\bigr).
+\]
+The blocks $b_k$, $k\ge1$, are independent of $(\mathcal G,\beta_0)$. So the blocks of $F_k(X)$, namely
+$(\mathcal G,\beta_0,b_1,b_2,\dots)$, have density $2^n\prod_{j\le n}\1\{\mathrm{sgn}\,\Delta_{I_j}\beta_0=\varepsilon_j\}$
+with respect to the product of copies of $\W_1$. In the coordinates of $y$ this density is $D_k(y)$.
+\end{proof}
+
+\begin{lemma}\label{lem:Dkind}
+Under $\W_+$ the variables $D_k$, $k\ge1$, are independent, $\E D_k=1$ and $\E D_k^2=2^{n(k)}\le\sqrt k$. Hence
+$\bar D_N=\frac1N\sum_{k=N}^{2N-1}D_k$ satisfies $\E_{\W_+}(\bar D_N-1)^2\le\sqrt{2/N}$.
+\end{lemma}
+
+\begin{proof}
+The signs of $\Delta_{m+I_j}y$ and $\Delta_{m+J_j}y$, $m\ge0$, $j\ge1$, are signs of increments over pairwise disjoint
+intervals, so under $\W_+$ they are independent fair signs. $D_k$ uses the receiver signs at $(m,I_j)=(k,I_j)$ and the
+sender signs at $(m,J_j)=(k-4^j,J_j)$, $j\le n(k)$. Distinct $k$ use distinct receivers, and a sender $(m,J_j)$
+determines $k=m+4^j$. So distinct $D_k$ use disjoint sets of signs and are independent. Within $D_k$ the $n(k)$
+indicators are independent with probability $\frac12$ each, so $\E D_k=1$ and $\E D_k^2=2^{2n(k)}2^{-n(k)}=2^{n(k)}$,
+which is at most $\sqrt k$ since $4^{n(k)}\le k$. Then $\E(\bar D_N-1)^2=N^{-2}\sum_k(2^{n(k)}-1)\le N^{-1}\sqrt{2N}$.
+\end{proof}
+
+\begin{lemma}\label{lem:73avg}
+For every bounded Borel $f$ on $\cC_+$, $\frac1N\sum_{k=N}^{2N-1}f(F_k(X))\to\W_+(f)$ in $L^1(\mathbf Q_1)$.
+\end{lemma}
+
+\begin{proof}
+Let $|f|\le c$. First let $f(y)$ depend only on $y$ on $[0,m]$, $m$ an integer. For $k\ge m$, $f(F_k(X))$ depends only
+on the blocks $b_{-k},\dots,b_{-k+m-1}$, all of negative index, which are independent with law $\W_1$. So for $N\ge m$
+the variables $f(F_k(X))$, $N\le k<2N$, have mean $\W_+(f)$, and two of them with $|k-k'|\ge m$ are independent. The
+variance of their average is at most $(2m-1)c^2/N$. For general $f$ and $\delta>0$ take $f'$ from
+Lemma~\ref{lem:window}. By Lemmas~\ref{lem:Dk} and~\ref{lem:Dkind},
+\[
+\E_{\mathbf Q_1}\frac1N\sum_{k=N}^{2N-1}|f-f'|(F_k(X))=\E_{\W_+}\bigl[\bar D_N|f-f'|\bigr]\le\W_+|f-f'|+2c\,\|\bar
+D_N-1\|_{L^2(\W_+)},
+\]
+which is below $2\delta$ for large $N$. Together with $|\W_+(f)-\W_+(f')|<\delta$ this proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:73fbm}
+On an extension carrying independent uniform variables $U_1,U_2,\dots$, independent of $X$, there are random times
+$S_n\le-n$, $n\ge1$, each a function of $X$ and $U_n$, such that $R_{S_n}X$ has law $\W_+$. In particular $X$ is an
+FBM.
+\end{proposition}
+
+\begin{proof}
+Fix $n$. Apply Lemma~\ref{lem:match} with $\Pp=\mathbf Q_1$, $E=\cC_+$, $\pi=\W_+$, $k_0=n$ and $Y_k=F_k(X)$.
+Condition~(i) is Lemma~\ref{lem:Dk} and condition~(ii) is Lemma~\ref{lem:73avg} with $f=\1_A$. With $U_n$ in the role of
+$U$ we get $K_n\ge n$ such that $F_{K_n}(X)=R_{-K_n}X$ has law $\W_+$. Put $S_n=-K_n$. Indexing these times by
+$-n\in\{0,1,\dots\}$ instead gives the sequence required in~\cite[Definition~2.1]{BS}.
+\end{proof}
+
+\subsection*{No two-sided Brownian origin}
+Let $\Psi_j(t,x)=\Delta_{t+I_j}x\cdot\Delta_{t-4^j+J_j}x$ and let $\mathcal M$ be the set of $x\in\cC$ for which some
+$t\in\R$ satisfies $\Psi_j(t,x)\ge0$ for all $j\ge1$. By~\eqref{eq:mark}, $\mathbf Q_1(\mathcal M)=1$, with $t=0$.
+Since $\Psi_j(t,\theta_sx)=\Psi_j(t+s,x)$, the set $\mathcal M$ is invariant. Each $\Psi_j$ is continuous, so
+$\{(t,x):\Psi_j(t,x)\ge0\ \forall j\}$ is closed, and its intersection with $[m,m+1]\times\cC$ projects onto a closed
+subset of $\cC$, because $[m,m+1]$ is compact. So $\mathcal M$ is a countable union of closed sets and is Borel.
+
+\begin{lemma}\label{lem:cells}
+$\W(\mathcal M)=0$.
+\end{lemma}
+
+\begin{proof}
+Fix an integer $m$ and $M\ge1$. Let $\omega=d_M/4096$ and cover $[m,m+1]$ by at most $1+1/\omega=1+65536M(M+1)$ cells
+$[t_0,t_0+\omega]$. For a cell and $j\le M$ let $E_j$ be the event that $\Psi_j(s,x)\ge0$ for some $s$ in the cell. If
+some $t$ in the cell satisfies $\Psi_j(t,x)\ge0$ for all $j$, then $E_1,\dots,E_M$ all occur.
+
+\emph{Each $E_j$ has probability less than $\frac34$ under $\W$.} Let $Y(s)=\Delta_{s+I_j}x$ and $Y'(s)=\Delta_{s-4^j+J_j}x$.
+At $s=t_0$ these are independent centered normal variables, so $\Psi_j(t_0,x)\ge0$ with probability $\frac12$. If
+$\Psi_j(t_0,x)<0\le\Psi_j(s,x)$ for some $s$ in the cell, then $Y$ or $Y'$ vanishes between $t_0$ and $s$, by the
+intermediate value theorem. If $Y$ vanishes in the cell, then
+\[
+|Y(t_0)|\le\sup_{s}|x(s+c_j+d_j)-x(t_0+c_j+d_j)|+\sup_{s}|x(s+c_j)-x(t_0+c_j)|,
+\]
+the suprema over the cell. Each supremum has the law of $\sup_{[0,\omega]}|B|$ for a standard Brownian motion $B$, and
+$\Pp(\sup_{[0,\omega]}|B|\ge a)\le2\Pp(\sup_{[0,\omega]}B\ge a)=4\bar\Phi(a/\sqrt\omega)$ by the reflection
+principle~\cite{Kall}, where $\bar\Phi=1-\Phi$. Let $\eta=\frac1{10}$. Since $Y(t_0)$ is normal with variance $d_j$ and
+$d_j/\omega\ge d_M/\omega=64^2$,
+\[
+\Pp(Y\text{ vanishes in the cell})\le\Pp(|Y(t_0)|\le\eta\sqrt{d_j})+2\cdot4\bar\Phi\Bigl(\frac{\eta\sqrt{d_j}}
+{2\sqrt\omega}\Bigr)\le\frac{2\eta}{\sqrt{2\pi}}+8\bar\Phi(3.2).
+\]
+We have $2\eta/\sqrt{2\pi}<0.2/2.5=0.08$, and by $\bar\Phi(z)\le e^{-z^2/2}/(z\sqrt{2\pi})$ and $e^5>148$,
+$8\bar\Phi(3.2)<8/(148\cdot2.5\cdot3.2)<0.0068$. The same bound holds for $Y'$. Hence
+$\W(E_j)<\frac12+2(0.08+0.0068)<\frac34$.
+
+\emph{The events $E_1,\dots,E_M$ are independent.} $E_j$ depends only on the increments of $x$ on
+$t_0+[c_j,c_j+d_j+\omega]$ and on $t_0-4^j+[\frac12+c_j,\frac12+c_j+d_j+\omega]$. Since $\omega<d_j$ and the gap after
+$I_j$ is $d_j$, the first intervals are disjoint for distinct $j$. The second intervals lie in
+$t_0-4^j+[\frac12,\frac58+\omega]$, which are disjoint for distinct $j$ because $4^{j'}-4^j\ge12$ for $j'>j$, and they
+lie below $t_0-3$, while the first intervals lie in $[t_0,t_0+1]$. Increments of $x$ over disjoint intervals are
+independent under $\W$.
+
+So a given cell contains a time $t$ with $\Psi_j(t,x)\ge0$ for all $j\le M$ with probability at most $(3/4)^M$, and
+the probability that some $t\in[m,m+1]$ has this property is at most $(1+65536M(M+1))(3/4)^M$. Letting $M\to\infty$ and taking the union
+over $m\in\mathbb Z$ gives $\W(\mathcal M)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:73}]
+By Lemma~\ref{lem:73basic} the process $X$ has the backward Brownian origin $S=0$ and the independent cut $T=1$, with a
+Brownian future at $T$. By Proposition~\ref{prop:73fbm} it is an FBM. If $H$ were a random time with
+$\theta_HX$ of law $\W$, then $\theta_HX\in\mathcal M$ almost surely, since $X\in\mathcal M$ almost surely and
+$\mathcal M$ is invariant; this contradicts Lemma~\ref{lem:cells}. So $X$ is not a 2BM.
+\end{proof}
+
+\section{Independent halves at one cut}\label{sec:72}
+
+\subsection*{The kernel and the two fields}
+Let $k(v)=e^{-1/v}(1+v)^{-3/4}$ for $v>0$ and $k(v)=0$ for $v\le0$.
+
+\begin{lemma}\label{lem:kernel}
+The function $k$ is infinitely differentiable on $\R$, and all its derivatives vanish at $0$. For every $i\ge0$ there
+is $C_i$ with $|k^{(i)}(v)|\le C_i(1+v)^{-3/4}$ for $v>0$, and for $i\ge1$ also $|k^{(i)}(v)|\le C_i(1+v)^{-7/4}$. For
+$i\ge1$, $\int_0^\infty k^{(i)}(v)\,dv=0$.
+\end{lemma}
+
+\begin{proof}
+For $v>0$ the $j$-th derivative of $e^{-1/v}$ is $e^{-1/v}P_j(1/v)$ with a polynomial $P_j$. Here $P_1(z)=z^2$ and
+$P_{j+1}(z)=z^2(P_j(z)-P_j'(z))$, so $P_j$ is divisible by $z^2$ for $j\ge1$.
+Since $e^{-1/v}v^{-p}\to0$ as $v\downarrow0$ for every $p$, all derivatives of $k$ tend to $0$ at $0$, and $k$ is smooth
+at $0$. The $m$-th derivative of $(1+v)^{-3/4}$ is bounded by a constant times $(1+v)^{-3/4-m}$. By Leibniz's rule
+$k^{(i)}$ is a sum of products of these. For $v\ge1$ each term with $j\ge1$ derivatives on $e^{-1/v}$ is
+$O(v^{-2}(1+v)^{-3/4})$, and the term with $j=0$ is $O((1+v)^{-3/4-i})$. On $(0,1]$ all terms are bounded. This gives
+the bounds. Finally $\int_0^\infty k^{(i)}=\lim_{v\to\infty}k^{(i-1)}(v)-k^{(i-1)}(0)=0$.
+\end{proof}
+
+Put $a=\int_0^\infty k^2$, $b=\int_0^\infty(k')^2$, and for $t>0$
+\[
+\sigma_t^2=\int_t^\infty k^2,\qquad\sigma_t'^2=\int_t^\infty(k')^2,\qquad r_t=\int_t^\infty kk'=-\tfrac12k(t)^2,\qquad
+\varsigma_t^2=\sigma_t'^2-r_t^2/\sigma_t^2 .
+\]
+By Cauchy--Schwarz $\varsigma_t^2\ge0$. For $v\ge1$, $e^{-2/v}\ge e^{-2}$, so for $t\ge1$
+\begin{equation}\label{eq:sigma}
+\sigma_t^2\ge e^{-2}\int_t^\infty(1+v)^{-3/2}dv=2e^{-2}(1+t)^{-1/2}.
+\end{equation}
+This slow decay is the reason for the exponent $-\frac34$ in $k$; it is used in Proposition~\ref{prop:L2}.
+
+Let $\mathcal G$ be the set of $x\in\cC$ with $\sup_u|x(u)|(1+|u|)^{-5/8}<\infty$, and $\mathcal G_+$ the analogous
+subset of $\cC_+$. Since $1+|t+u|\le(1+|t|)(1+|u|)$, $\mathcal G$ is invariant, and it is invariant under $\varrho$.
+Also $\W(\mathcal G)=1$ and $\W_+(\mathcal G_+)=1$: for a standard Brownian motion $B$, the reflection principle gives
+$\Pp(\sup_{[0,2^n]}|B|\ge2^{5n/8})\le4\bar\Phi(2^{n/8})$, which is summable, so by the Borel--Cantelli lemma
+$\sup_{[0,2^n]}|B|<2^{5n/8}$ for all large $n$.
+
+For $x\in\mathcal G$, $t\in\R$ and $i\ge0$ define
+\[
+Z^{+}_i(x;t)=(-1)^{i+1}\int_t^\infty k^{(i+1)}(u-t)\,x(u)\,du,\qquad Z^{-}_i(x;t)=\int_{-\infty}^tk^{(i+1)}(t-u)\,x(u)\,du .
+\]
+By Lemma~\ref{lem:kernel} and $\frac74-\frac58>1$ these integrals converge absolutely, locally uniformly in $t$.
+Differentiation under the integral sign, using $k^{(i+1)}(0)=0$, shows that $t\mapsto Z^\pm_0(x;t)$ is infinitely
+differentiable with $i$-th derivative $Z^\pm_i(x;t)$. We write $Z^\pm=Z^\pm_0$ and $V^\pm=Z^\pm_1=(Z^\pm)'$. For
+$y\in\mathcal G_+$ and $t\ge0$ we define $Z^+_i(y;t)$ by the same formula; it uses only $y$ on $[t,\infty)$, so
+$Z^+_i(x;t)=Z^+_i(Rx;t)$ for $t\ge0$. Since $\int_0^\infty k^{(i+1)}=0$, adding a constant to $x$ does not change these
+integrals. Hence
+\begin{equation}\label{eq:cov}
+Z^\pm_i(\theta_sx;t)=Z^\pm_i(x;s+t),\qquad Z^-(\varrho x;t)=-Z^+(x;-t),\qquad V^-(\varrho x;t)=V^+(x;-t),
+\end{equation}
+the second by the substitution $u\mapsto-u$, and the third by differentiating the second.
+
+\begin{lemma}\label{lem:gauss}
+Under $\W$, for each $t$ and $i$, almost surely
+\[
+Z^+_i(x;t)=(-1)^i\int_t^\infty k^{(i)}(u-t)\,dx(u),\qquad Z^-_i(x;t)=\int_{-\infty}^tk^{(i)}(t-u)\,dx(u),
+\]
+as Wiener integrals. In particular all $Z^\pm_i(x;t)$ are jointly centered Gaussian; $Z^+_i(x;t)$ depends only on the
+increments after $t$ and $Z^-_i(x;t)$ only on those before $t$; and for each $t$ the four variables $Z^+(t)$, $V^+(t)$,
+$Z^-(t)$, $V^-(t)$ are independent with variances $a$, $b$, $a$, $b$. The process $(Z^+_i(x;t))_{t,i}$ is stationary in
+$t$.
+\end{lemma}
+
+\begin{proof}
+For a deterministic $C^1$ function $f$ on $[0,T]$ the Wiener integral satisfies $\int_0^Tf\,dB=f(T)B(T)-\int_0^Tf'B\,du$
+almost surely, by integration by parts for stochastic integrals~\cite{Kall}. Apply this to $f(u)=k^{(i)}(u)$ and the Brownian motion $R_tx$, and let $T\to\infty$: the
+left side converges in $L^2$ because $k^{(i)}\in L^2$, and on the right $k^{(i)}(T)R_tx(T)\to0$ and the integral
+converges absolutely, on $\mathcal G$. This gives the formula for $Z^+_i$, using $\int k^{(i+1)}=0$; the formula for
+$Z^-_i$ is the same with $L_tx$. The covariance of $Z^+(t)$ and $V^+(t)$ is $-\int_0^\infty kk'=k(0)^2/2=0$, and
+similarly for $Z^-,V^-$. Increments before and after $t$ are independent. Stationarity follows from~\eqref{eq:cov} and
+the invariance of $\W$.
+\end{proof}
+
+\subsection*{The construction}
+Let $c(u)=\int_0^uk(v)\,dv$ for $u\ge0$. Then $0\le c(u)\le4(1+u)^{1/4}$, so $c\in\mathcal G_+$. Integrating by parts,
+with boundary terms vanishing by Lemma~\ref{lem:kernel},
+\[
+Z^+(c;0)=-\int_0^\infty k'c=\int_0^\infty k^2=a,\qquad V^+(c;0)=\int_0^\infty k''c=-\int_0^\infty k'k=0 .
+\]
+Let $B$ have law $\W_+$, let $Z=Z^+(B;0)$, $V=V^+(B;0)$ and $\tilde B=B-(Z/a)c$. By linearity $Z^+(\tilde B;0)=0$ and
+$V^+(\tilde B;0)=V$. The process $\tilde B$ and $Z$ are jointly Gaussian, and
+$\E[\tilde B(u)Z]=\int_0^uk-c(u)=0$ by Lemma~\ref{lem:gauss}. So $\tilde B$ is independent of $Z$; so is $V$, which is
+a function of $\tilde B$.
+
+Fix $0<v_1<v_2$ and a continuous even function $g\ge0$ that vanishes outside $\{v_1\le|v|\le v_2\}$ and is not
+identically $0$. Put $w(v)=|v|g(v)$, a bounded continuous function with compact support. Since $V$ is normal with
+variance $b>0$, $\E w(V)>0$. Let $\nu$ be the probability measure on $\cC_+$ given by
+\[
+\int f\,d\nu=\frac{\E[f(\tilde B)\,w(V)]}{\E w(V)}.
+\]
+Let $\mathbf Q_2$ be the law of $l\sqcup r$ when $l$ and $r$ are independent with law $\nu$. Note that $\nu$ is
+singular with respect to $\W_+$: $\nu\{y:Z^+(y;0)=0\}=1$ while $\W_+\{y:Z^+(y;0)=0\}=0$.
+
+\begin{lemma}\label{lem:Q2basic}
+(a) $\mathbf Q_2(\mathcal G)=1$, and $Z^+(x;0)=Z^-(x;0)=0$ for $\mathbf Q_2$-almost every $x$. (b) $\mathbf Q_2$ is
+invariant under $\varrho$. (c) Under $\mathbf Q_2$, $Lx$ and $Rx$ are independent.
+\end{lemma}
+
+\begin{proof}
+(a) $\tilde B\in\mathcal G_+$ almost surely, since $B\in\mathcal G_+$ and $c\in\mathcal G_+$; this property and
+$Z^+(\tilde B;0)=0$ survive the change to the absolutely continuous law $\nu$. For $x=l\sqcup r$ we have
+$Z^+(x;0)=Z^+(r;0)$ and $Z^-(x;0)=\int_0^\infty k'(v)l(v)\,dv=-Z^+(l;0)$. (b) $\varrho(l\sqcup r)=r\sqcup l$, and $l,r$
+are independent with the same law. (c) holds by construction.
+\end{proof}
+
+Let $\mathcal Z$ be the set of $x\in\mathcal G$ for which $Z^+(x;t)=Z^-(x;t)=0$ for some $t\in\R$. By~\eqref{eq:cov}
+it is invariant. For fixed $t$, $x\mapsto Z^\pm(x;t)$ is Borel on $\mathcal G$, as a limit of integrals over bounded
+intervals, and $t\mapsto Z^\pm(x;t)$ is continuous. So $\min_{t\in[m,m+1]}(Z^+(x;t)^2+Z^-(x;t)^2)$, an infimum over
+rational $t$, is Borel, and $\mathcal Z$ is Borel. By Lemma~\ref{lem:Q2basic}(a), $\mathbf Q_2(\mathcal Z)=1$.
+
+\begin{lemma}\label{lem:nocommon}
+$\W(\mathcal Z)=0$.
+\end{lemma}
+
+\begin{proof}
+Fix an integer $m$ and $M>0$, and let $A_M$ be the event that $|V^+(x;t)|+|V^-(x;t)|\le M$ for all $t\in[m,m+1]$. If $x\in
+A_M$ and $Z^+(x;t)=Z^-(x;t)=0$ for some $t\in[m,m+1]$, then for the nearest point $t'$ of the grid $m+\{0,\frac1n,\dots,1\}$
+we have $|Z^+(x;t')|\le M/n$ and $|Z^-(x;t')|\le M/n$. By Lemma~\ref{lem:gauss}, $Z^+(t')$ and $Z^-(t')$ are independent
+normal variables with variance $a$, so this has probability at most $(2M/(n\sqrt{2\pi a}))^2$. Summing over the $n+1$ grid
+points gives a bound $4M^2(n+1)/(2\pi an^2)\to0$. Since $A_M$ increases to $\mathcal G$ as $M\to\infty$, a common zero in
+$[m,m+1]$ has probability $0$, and the union over $m$ gives the claim.
+\end{proof}
+
+\subsection*{Mollified laws}
+Let $\delta_\epsilon=\epsilon^{-1}\1_{[-\epsilon/2,\epsilon/2]}$, let $p_a$ be the normal density with variance $a$,
+and put
+\[
+c_\epsilon=\E w(V)\,\E\delta_\epsilon(Z),\qquad\zeta=p_a(0)\,\E w(V)=\lim_{\epsilon\to0}c_\epsilon .
+\]
+Let $\nu^\epsilon$ be the law on $\cC_+$ with density $w(V^+(y;0))\delta_\epsilon(Z^+(y;0))/c_\epsilon$ with respect to
+$\W_+$; by independence of $Z$ and $V$ it is a probability measure. Let $\mathbf Q_2^\epsilon$ be the law of $l\sqcup r$
+with $l,r$ independent with law $\nu^\epsilon$. By the formulas in the proof of Lemma~\ref{lem:Q2basic}(a), and since
+$\delta_\epsilon$ is even, $\mathbf Q_2^\epsilon$ has density
+\begin{equation}\label{eq:rhoeps}
+\rho_\epsilon(x)=c_\epsilon^{-2}\,w(V^+(x;0))\,\delta_\epsilon(Z^+(x;0))\,w(V^-(x;0))\,\delta_\epsilon(Z^-(x;0))
+\end{equation}
+with respect to $\W$; here $V^-(l\sqcup r;0)=\int_0^\infty k''(v)l(v)\,dv=V^+(l;0)$.
+
+\begin{lemma}\label{lem:weak}
+$\nu^\epsilon\to\nu$ weakly on $\cC_+$, and $\mathbf Q_2^\epsilon\to\mathbf Q_2$ weakly on $\cC$, as $\epsilon\to0$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be bounded and continuous on $\cC_+$. Since $B=\tilde B+(Z/a)c$ with $\tilde B$ independent of $Z$, and
+$V=V^+(\tilde B;0)$,
+\[
+\int f\,d\nu^\epsilon=\frac{\int\delta_\epsilon(z)p_a(z)\Psi(z)\,dz}{\E w(V)\int\delta_\epsilon(z)p_a(z)\,dz},
+\qquad\Psi(z)=\E\bigl[f(\tilde B+(z/a)c)\,w(V)\bigr].
+\]
+The map $z\mapsto\tilde B+(z/a)c$ is continuous into $\cC_+$, so $\Psi$ is continuous by bounded convergence. Hence the
+ratio tends to $\Psi(0)/\E w(V)=\int f\,d\nu$. Weak convergence of $\nu^\epsilon\otimes\nu^\epsilon$ to $\nu\otimes\nu$
+follows on the Polish space $\cC_+\times\cC_+$, and the splice is continuous.
+\end{proof}
+
+\begin{lemma}\label{lem:farpast}
+Let $C_1=\|w\|_\infty/(\zeta\,\sigma_{(1)}\sqrt{2\pi})$ with $\sigma_{(1)}^2=\int_0^1k^2$. For every Borel set
+$A\subseteq\cC_+$, $\nu\{l:\vartheta_1l\in A\}\le C_1\W_+(A)$. Consequently, under $\mathbf Q_2$ the law of
+$L_{-1}x=\vartheta_1(Lx)$, the past before time $-1$, is at most $C_1\W_+$.
+\end{lemma}
+
+\begin{proof}
+Under $\W_+$ write $Z=Z_1+A_1$ and $V=V_1+A'_1$, where $A_1=\int_0^1k\,dB$ and $A'_1=-\int_0^1k'\,dB$ use the increments
+on $[0,1]$, and $Z_1=\int_1^\infty k\,dB$ and $V_1=-\int_1^\infty k'\,dB$ are measurable with respect to $\vartheta_1B$.
+The pair $(A_1,A'_1)$ is independent of $\vartheta_1B$, and $A_1$ has variance $\sigma_{(1)}^2>0$. For a bounded
+continuous $f\ge0$,
+\[
+\E\bigl[f(\vartheta_1B)w(V)\delta_\epsilon(Z)\bigr]=\E\Bigl[f(\vartheta_1B)\,\E\bigl[w(v+A'_1)\delta_\epsilon(z+A_1)
+\bigr]_{z=Z_1,v=V_1}\Bigr]\le\frac{\|w\|_\infty}{\sigma_{(1)}\sqrt{2\pi}}\,\W_+(f),
+\]
+because $\E\delta_\epsilon(z+A_1)$ is an average of the density of $A_1$. Dividing by $c_\epsilon$ and letting
+$\epsilon\to0$ with Lemma~\ref{lem:weak} (the map $\vartheta_1$ is continuous) gives $\int f(\vartheta_1l)\,\nu(dl)\le
+C_1\W_+(f)$. Approximating indicators of open sets from below by continuous functions extends this to open sets, and
+outer regularity extends it to Borel sets.
+\end{proof}
+
+\subsection*{The view from an earlier time}
+For $t>0$ let $F_t(x)=R_{-t}x\in\cC_+$, the future seen from time $-t$. For $y\in\mathcal G_+$ and $t>0$ put
+\[
+H_t(y)=\int_0^tk'(t-u)y(u)\,du,\qquad J_t(y)=\int_0^tk''(t-u)y(u)\,du ;
+\]
+both are continuous in $(t,y)$. Let $x\in\mathcal G$ and $y=F_t(x)$. Then $x(u)=y(u+t)-y(t)$ for $u\in[-t,0]$. Splitting
+$\int_{-\infty}^0k^{(i)}(-u)x(u)\,du$ at $-t$, and using $\int_0^tk^{(i)}(t-u)\,du=k^{(i-1)}(t)=-\int_t^\infty k^{(i)}$
+for $i=1,2$, we get
+\begin{equation}\label{eq:split}
+Z^-(x;0)=H_t(y)+A_t(x),\qquad V^-(x;0)=J_t(y)+A'_t(x),
+\end{equation}
+where $A_t(x)=\int_t^\infty k'(v)(x(-v)-x(-t))\,dv$ and $A'_t(x)=\int_t^\infty k''(v)(x(-v)-x(-t))\,dv$ depend only on
+the past $L_{-t}x$. Also $Z^+(x;0)=Z^+(y;t)$ and $V^+(x;0)=V^+(y;t)$ by~\eqref{eq:cov}. Under $\W$, $y$ has law $\W_+$
+and is independent of $(A_t,A'_t)$. Integrating by parts as in Lemma~\ref{lem:gauss}, $(A_t,A'_t)$ is a centered
+normal pair with variances $\sigma_t^2$, $\sigma_t'^2$ and covariance $r_t$, and $H_t(y)=\int_0^tk(t-u)\,dy(u)$,
+$J_t(y)=\int_0^tk'(t-u)\,dy(u)$ almost surely.
+
+For $t>0$ and $h,j\in\R$ let $\varphi_\sigma$ be the normal density with variance $\sigma^2$, let $\xi$ be standard
+normal, and put
+\[
+\Lambda^\epsilon_t(h,j)=\E\bigl[w(j+A'_t)\,\delta_\epsilon(h+A_t)\bigr],\qquad
+L_t(h,j)=\varphi_{\sigma_t}(h)\,\E\bigl[w\bigl(j-r_th/\sigma_t^2+\varsigma_t\xi\bigr)\bigr].
+\]
+$L_t(h,j)$ is the density at $-h$ of the missing part $A_t$ of $Z^-(x;0)$, times the conditional mean of the weight. We
+write $\Lambda^\epsilon_t(y)=\Lambda^\epsilon_t(H_t(y),J_t(y))$ and $L_t(y)=L_t(H_t(y),J_t(y))$.
+
+\begin{lemma}\label{lem:Lt}
+(a) $0\le\Lambda^\epsilon_t,L_t\le\|w\|_\infty/(\sigma_t\sqrt{2\pi})$. (b) For every compact $I\subset(0,\infty)$,
+$\sup_{t\in I,\,h,j\in\R}|\Lambda^\epsilon_t(h,j)-L_t(h,j)|\to0$ as $\epsilon\to0$. (c) $L_t(h,j)$ is continuous in
+$(t,h,j)$, and $t\mapsto L_t(y)$ is continuous on $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Write $A'_t=(r_t/\sigma_t^2)A_t+\varsigma_t\xi$ with $\xi$ independent of $A_t$. Then
+$\Lambda^\epsilon_t(h,j)=\int\delta_\epsilon(h+\alpha)\psi_{t,j}(\alpha)\,d\alpha$ with
+$\psi_{t,j}(\alpha)=\varphi_{\sigma_t}(\alpha)\E w(j+r_t\alpha/\sigma_t^2+\varsigma_t\xi)$, and
+$L_t(h,j)=\psi_{t,j}(-h)$ since $\varphi_{\sigma_t}$ is even. (a) follows since $\delta_\epsilon$ has integral $1$. For
+(b), on $I$ the numbers $\sigma_t$ are bounded below and $|r_t|$ above; so the functions $\varphi_{\sigma_t}$ are
+uniformly Lipschitz and bounded, and $w$ is uniformly continuous. Hence $\psi_{t,j}$ has a modulus of continuity
+uniform in $t\in I$ and $j$, and $|\Lambda^\epsilon_t(h,j)-L_t(h,j)|$ is at most its value at $\epsilon/2$. (c) The
+numbers $\sigma_t,r_t,\varsigma_t$ are continuous in $t$, and dominated convergence applies; $H_t(y)$ and $J_t(y)$ are
+continuous in $t$.
+\end{proof}
+
+\subsection*{A Rice formula}
+The next lemma is deterministic.
+
+\begin{lemma}\label{lem:rice}
+Let $I=[\alpha_0,\beta_0]$, let $Z\in C^2(I)$ with $V=Z'$, and put $n_Z=2+2(\beta_0-\alpha_0)\sup_I|Z''|/v_1$.
+\begin{enumerate}
+\item[(a)] At most $n_Z$ points $t\in I$ satisfy $Z(t)=0$ and $g(V(t))\ne0$. For every bounded Borel $F\ge0$ on $I$ and
+every $\epsilon>0$, $\int_Iw(V(t))\delta_\epsilon(Z(t))F(t)\,dt\le n_Z\|g\|_\infty\sup_IF$.
+\item[(b)] Suppose $Z(\alpha_0)Z(\beta_0)\ne0$, $F$ is continuous, and $F_\epsilon\to F$ uniformly on $I$. Then
+\[
+\int_Iw(V(t))\delta_\epsilon(Z(t))F_\epsilon(t)\,dt\longrightarrow\sum_{t\in I:\,Z(t)=0}g(V(t))F(t),
+\]
+where the sum has at most $n_Z$ nonzero terms.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $O=\{t\in I:|V(t)|>v_1/2\}$, a relatively open set. Call a connected component of $O$ \emph{good} if it contains a
+point where $|V|\ge v_1$. Outside the good components $|V|<v_1$, so $g(V)=0$ there. A good component $(c',d')$ with
+$c'>\alpha_0$ has $|V(c')|=v_1/2$ and contains $s$ with $|V(s)|\ge v_1$, so $(s-c')\sup|Z''|\ge v_1/2$ and its length
+is at least $v_1/(2\sup|Z''|)$. Only the good component containing $\alpha_0$ can fail this bound, so there are at most
+$1+2(\beta_0-\alpha_0)\sup|Z''|/v_1\le n_Z$ good components. On a good component $Q$, $V$ has a constant sign and $|V|>v_1/2$, so $Z$ is strictly monotone; it has at most one
+zero there. This proves the first claim of~(a). Changing variables $z=Z(t)$ on $Q$, with inverse $Z_Q^{-1}$,
+\[
+\int_Qw(V)\delta_\epsilon(Z)F\,dt=\int_{Z(Q)}g\bigl(V(Z_Q^{-1}(z))\bigr)\,F(Z_Q^{-1}(z))\,\delta_\epsilon(z)\,dz
+\le\|g\|_\infty\sup F,
+\]
+because $w(V)=|V|g(V)$ and $|dz|=|V|dt$. Summing over good components gives~(a).
+
+For~(b) apply the same formula with $F_\epsilon$ on a good component $Q$, and let $G(z)=g(V(Z_Q^{-1}(z)))F(Z_Q^{-1}(z))$,
+which is continuous on the interval $Z(Q)$. If $0$ is an interior point of $Z(Q)$, the zero $t_0$ of $Z$ in $Q$ is
+interior to $Q$, and the integral tends to $G(0)=g(V(t_0))F(t_0)$, by continuity of $G$ and uniform convergence of
+$F_\epsilon$. If $0$ is not in the closure of $Z(Q)$, the integral is $0$ for small $\epsilon$. If $0$ is an end point
+of the closure of $Z(Q)$, then $Z$ vanishes at an end point $e$ of $Q$. As $Z(\alpha_0)Z(\beta_0)\ne0$, $e$ is interior
+to $I$ and not in $O$, so $|V(e)|=v_1/2$ and $g(V(e))=0$. Then $G(z)\to0$ as $z\to0$ in $Z(Q)$, and the integral
+tends to $0=g(V(e))F(e)$. Zeros of $Z$ outside the good components have $g(V)=0$. Summing over the finitely many good
+components proves~(b).
+\end{proof}
+
+\subsection*{The density seen from a random earlier time}
+
+\begin{proposition}\label{prop:density}
+Let $I=[\alpha_0,\beta_0]\subset(0,\infty)$, let $X$ have law $\mathbf Q_2$, and let $\tau$ be uniform on $I$ and
+independent of $X$. Then $F_\tau(X)$ has law $D_I\,\W_+$, where for $y\in\mathcal G_+$
+\[
+D_I(y)=\frac1{|I|\zeta^2}\sum_{t\in I:\ Z^+(y;t)=0}g\bigl(V^+(y;t)\bigr)\,L_t(y).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $f$ be bounded and Borel on $\cC_+$ and $t\in I$. By~\eqref{eq:rhoeps}, \eqref{eq:split} and independence of $y=F_t(x)$
+and $(A_t,A'_t)$ under $\W$,
+\[
+\E_{\mathbf Q_2^\epsilon}f(F_t(x))=\E_\W[\rho_\epsilon(x)f(F_t(x))]=c_\epsilon^{-2}\,\E_{\W_+}\bigl[f(y)\,
+w(V^+(y;t))\,\delta_\epsilon(Z^+(y;t))\,\Lambda^\epsilon_t(y)\bigr].
+\]
+Averaging over $t\in I$, under $\mathbf Q_2^\epsilon$ the law of $F_\tau(x)$ has density
+\[
+D^\epsilon_I(y)=\frac1{|I|c_\epsilon^2}\int_Iw(V^+(y;t))\,\delta_\epsilon(Z^+(y;t))\,\Lambda^\epsilon_t(y)\,dt .
+\]
+For $\W_+$-almost every $y$, $Z^+(y;\alpha_0)Z^+(y;\beta_0)\ne0$. Apply Lemma~\ref{lem:rice} to $Z=Z^+(y;\cdot)$ on $I$
+with $F_\epsilon=\Lambda^\epsilon_\cdot(y)/c_\epsilon^2$ and $F=L_\cdot(y)/\zeta^2$; by Lemma~\ref{lem:Lt} the
+convergence is uniform and $F$ is continuous. So $D^\epsilon_I\to D_I$ almost surely. By Lemma~\ref{lem:rice}(a) and
+Lemma~\ref{lem:Lt}(a), $D^\epsilon_I\le C_In_I(y)$ for a constant $C_I$, with
+$n_I(y)=2+2|I|\sup_I|Z^+_2(y;\cdot)|/v_1$. Since $\sup_I|Z^+_2|\le|Z^+_2(\alpha_0)|+\int_I|Z^+_3|$ and these are Gaussian
+by Lemma~\ref{lem:gauss}, $n_I$ is integrable. By dominated convergence $D^\epsilon_I\to D_I$ in $L^1(\W_+)$, so the law
+of $F_\tau(x)$ under $\mathbf Q_2^\epsilon$ converges in total variation to $D_I\W_+$. On the other hand
+$(t,x)\mapsto F_t(x)$ is continuous, so by Lemma~\ref{lem:weak} this law converges weakly to the law of $F_\tau(X)$
+under $\mathbf Q_2$. The two limits agree.
+\end{proof}
+
+\begin{proposition}\label{prop:L2}
+Let $I_N=[N,2N]$. Then $\E_{\W_+}(D_{I_N}-1)^2\to0$ as $N\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Since $D_{I_N}$ is a probability density, $\E D_{I_N}=1$, and it suffices to show $\limsup_N\E D_{I_N}^2\le1$. Let
+$I^i=[N+i-1,N+i]$, $1\le i\le N$, and $\Sigma_i(y)=\sum_{t\in I^i:Z^+(y;t)=0}g(V^+(y;t))L_t(y)$. Almost surely no zero
+lies at an integer, so $D_{I_N}=(N\zeta^2)^{-1}\sum_i\Sigma_i$ and
+\[
+\E D_{I_N}^2=\frac1{N^2\zeta^4}\sum_{i,i'}\E[\Sigma_i\Sigma_{i'}] .
+\]
+Fix an integer $R\ge0$.
+
+\emph{Near pairs, $|i-i'|\le R+1$.} By Lemma~\ref{lem:rice}(a) and Lemma~\ref{lem:Lt}(a), and since $\sigma_t$
+decreases, $\Sigma_i\le n_i\|g\|_\infty\|w\|_\infty/(\sigma_{2N}\sqrt{2\pi})$ with $n_i=2+2\sup_{I^i}|Z^+_2|/v_1$. By
+stationarity (Lemma~\ref{lem:gauss}) and $\sup_{I^i}|Z^+_2|\le|Z^+_2(N+i-1)|+\int_{I^i}|Z^+_3|$, the second moment $\E
+n_i^2$ is bounded by a constant $C_2$ that does not depend on $i$ or $N$. By Cauchy--Schwarz each near pair contributes
+at most $C_2\|g\|_\infty^2\|w\|_\infty^2/(2\pi\sigma_{2N}^2)$, and there are at most $(2R+3)N$ near pairs. By
+\eqref{eq:sigma} their total contribution to $\E D_{I_N}^2$ is at most a constant (depending on $R$) times
+$(1+2N)^{1/2}/N$, which tends to $0$.
+
+\emph{Far pairs, $|i-i'|\ge R+2$.} Let $\Sigma^\epsilon_i(y)=\int_{I^i}w(V^+(y;t))\delta_\epsilon(Z^+(y;t))
+\Lambda^\epsilon_t(y)\,dt$. By Lemma~\ref{lem:rice}(b) and Lemma~\ref{lem:Lt}(b), $\Sigma^\epsilon_i\to\Sigma_i$ almost
+surely, so by Fatou's lemma $\E[\Sigma_i\Sigma_{i'}]\le\liminf_\epsilon\E[\Sigma^\epsilon_i\Sigma^\epsilon_{i'}]$. To
+compute the right side let $\ell^1$ and $\ell^2$ be standard Brownian motions, independent of each other and of $y$,
+and for $t,s>0$ let $\mathbf Z=(\mathbf Z_1,\dots,\mathbf Z_4)$ and $\mathbf V=(\mathbf V_1,\dots,\mathbf V_4)$ be
+\[
+\begin{aligned}
+&\mathbf Z_1=Z^+(y;t),\ \mathbf Z_2=H_t(y)-\textstyle\int_0^\infty k(t+u)\,d\ell^1(u),\\
+&\mathbf Z_3=Z^+(y;s),\ \mathbf Z_4=H_s(y)-\textstyle\int_0^\infty k(s+u)\,d\ell^2(u),\\
+&\mathbf V_1=V^+(y;t),\ \mathbf V_2=J_t(y)-\textstyle\int_0^\infty k'(t+u)\,d\ell^1(u),\\
+&\mathbf V_3=V^+(y;s),\ \mathbf V_4=J_s(y)-\textstyle\int_0^\infty k'(s+u)\,d\ell^2(u).
+\end{aligned}
+\]
+The pair $(-\int_0^\infty k(t+u)d\ell^1,-\int_0^\infty k'(t+u)d\ell^1)$ has the law of $(A_t,A'_t)$. So
+$\Lambda^\epsilon_t(y)\Lambda^\epsilon_s(y)=\E[w(\mathbf V_2)\delta_\epsilon(\mathbf Z_2)w(\mathbf
+V_4)\delta_\epsilon(\mathbf Z_4)\mid y]$: the two missing pasts are independent copies, one for each anchor. By
+Tonelli's theorem
+\[
+\E[\Sigma^\epsilon_i\Sigma^\epsilon_{i'}]=\int_{I^i}\int_{I^{i'}}K^\epsilon(t,s)\,dt\,ds,\qquad
+K^\epsilon(t,s)=\E\prod_{m=1}^4w(\mathbf V_m)\delta_\epsilon(\mathbf Z_m).
+\]
+The vector $(\mathbf Z,\mathbf V)$ is centered Gaussian; let $\mathbf C(t,s)$ be its covariance matrix. In terms of
+the noises $dy$, $d\ell^1$, $d\ell^2$, the variables with index $1$ use $dy$ on $[t,\infty)$ with integrands
+$k(u-t)$ and $-k'(u-t)$; those with index $2$ use $dy$ on $[0,t]$ with $k(t-u)$, $k'(t-u)$, and $d\ell^1$; and similarly
+for $3,4$ with $s$ and $\ell^2$.
+
+\emph{Diagonal blocks.} For one anchor $t$, $\mathbf Z_1,\mathbf V_1,\mathbf Z_2,\mathbf V_2$ are independent with
+variances $a,b,a,b$: index $1$ and index $2$ use disjoint noise, $\mathrm{Var}\,\mathbf
+Z_2=\int_0^tk(t-u)^2du+\int_0^\infty k(t+u)^2du=a$, $\mathrm{Var}\,\mathbf V_2=b$, and the covariances within an index
+are $\pm\int_0^\infty kk'=0$.
+
+\emph{Cross-covariances.} Let $h=|t-s|$ and say $t<s$. By Lemma~\ref{lem:kernel}, $|k|,|k'|\le C(1+v)^{-3/4}$. A
+variable with index $2$ and one with index $3$ use disjoint noise. Indices $1$ and $3$ share $dy$ on $[s,\infty)$,
+and indices $2$ and $4$ share only $dy$ on $[0,t]$, because $\ell^1$ and $\ell^2$ are independent; these covariances
+are at most $C^2\phi_1(h)$ with $\phi_1(h)=\int_0^\infty(1+v)^{-3/4}(1+v+h)^{-3/4}dv$. Indices $1$ and $4$ share $dy$ on
+$[t,s]$, and these covariances are at most $C^2\phi_2(h)$ with $\phi_2(h)=\int_0^h(1+v)^{-3/4}(1+h-v)^{-3/4}dv$. By
+dominated convergence $\phi_1(h)\to0$, and by symmetry
+$\phi_2(h)\le2(1+h/2)^{-3/4}\int_0^{h/2}(1+v)^{-3/4}dv\le8(1+h/2)^{-1/2}$. So $\mathbf C(t,s)\to\mathbf C_\infty$
+uniformly as $|t-s|\to\infty$, where $\mathbf C_\infty$ is diagonal with entries $a$ for $\mathbf Z$ and $b$ for $\mathbf
+V$.
+
+\emph{The limit of $K^\epsilon$.} For a covariance matrix $\mathbf C$ whose $\mathbf Z$-block $\mathbf C_{\mathbf Z\mathbf
+Z}$ is invertible put
+\[
+\mathcal K(\mathbf C)=(2\pi)^{-2}\det(\mathbf C_{\mathbf Z\mathbf Z})^{-1/2}\,\E\prod_{m=1}^4w(\xi_m),\qquad
+\xi\sim N\bigl(0,\mathbf C_{\mathbf V\mathbf V}-\mathbf C_{\mathbf V\mathbf Z}\mathbf C_{\mathbf Z\mathbf Z}^{-1}\mathbf
+C_{\mathbf Z\mathbf V}\bigr).
+\]
+It is continuous on this set, since Gaussian laws depend weakly continuously on their covariance and $w$ is bounded and
+continuous. At $\mathbf C_\infty$ it equals $(2\pi a)^{-2}(\E w(V))^4=\zeta^4$. Choose $R_0$ such that for $|t-s|\ge
+R_0$ the determinant of $\mathbf C_{\mathbf Z\mathbf Z}(t,s)$ is at least $a^4/2$, and put
+$\kappa(R)=\sup_{|t-s|\ge R}|\mathcal K(\mathbf C(t,s))-\zeta^4|$; then $\kappa(R)\to0$ as $R\to\infty$. For $|t-s|\ge
+R_0$, write $\mathbf V=M\mathbf Z+\xi$ with $\xi$ independent of $\mathbf Z$. Then
+\[
+K^\epsilon(t,s)=\int\prod_m\delta_\epsilon(z_m)\,p_{\mathbf Z}(z)\,\E\prod_mw((Mz)_m+\xi_m)\,dz\longrightarrow
+\mathcal K(\mathbf C(t,s)),
+\]
+since the integrand is continuous in $z$, and $K^\epsilon(t,s)\le\|w\|_\infty^4\sup p_{\mathbf Z}\le
+\|w\|_\infty^4(2\pi)^{-2}(a^4/2)^{-1/2}$. For $R\ge R_0$ and a far pair, all $t\in I^i$, $s\in I^{i'}$ have $|t-s|\ge
+R+1$. Dominated convergence gives $\E[\Sigma_i\Sigma_{i'}]\le\int_{I^i}\int_{I^{i'}}\mathcal K(\mathbf
+C(t,s))\,dt\,ds\le\zeta^4+\kappa(R)$. There are at most $N^2$ far pairs.
+
+Together, $\limsup_N\E D_{I_N}^2\le1+\kappa(R)/\zeta^4$ for every $R\ge R_0$. Letting $R\to\infty$ proves the claim.
+\end{proof}
+
+\subsection*{Exact Brownian origins}
+Let $U_1,U_2,\dots$ be independent uniform variables on $[0,1]$, independent of $X$, and $Y_k=F_{k+U_k}(X)$ for
+$k\ge1$. By Proposition~\ref{prop:density}, $Y_k$ has law $D_{[k,k+1]}\W_+$, and
+$\frac1N\sum_{k=N}^{2N-1}D_{[k,k+1]}=D_{I_N}$ almost surely.
+
+\begin{lemma}\label{lem:72avg}
+For every bounded Borel $f$ on $\cC_+$, $\frac1N\sum_{k=N}^{2N-1}f(Y_k)\to\W_+(f)$ in $L^1$.
+\end{lemma}
+
+\begin{proof}
+Let $|f|\le c$. First let $f(y)$ depend only on $y$ on $[0,m]$, $m$ an integer. For $k\ge m+1$, $f(Y_k)$ depends only on
+$U_k$ and on the increments of $X$ on $[-k-U_k,-k-U_k+m]\subseteq(-\infty,-1]$, that is, on $U_k$ and the past
+$L_{-1}X$. So for $N\ge m+1$ the average is $\Theta_N(L_{-1}X,U)$ for a Borel function $\Theta_N$. Suppose first that
+$L_{-1}X$ is replaced by a path $\ell$ with law $\W_+$, independent of $U$. Then the terms $f(Y_k)$ are values of $f$
+at Brownian increments over windows starting at independent uniform positions; they have mean $\W_+(f)$, and two of
+them with $|k-k'|\ge m+2$ use disjoint windows (inside $[-k-1,-k+m]$ and $[-k'-1,-k'+m]$) and independent $U_k$, so they are independent. So
+$\E|\Theta_N(\ell,U)-\W_+(f)|^2\le(2m+3)c^2/N$. By Lemma~\ref{lem:farpast} the law of $L_{-1}X$ is at most $C_1\W_+$,
+so $\E|\Theta_N(L_{-1}X,U)-\W_+(f)|\le C_1\E|\Theta_N(\ell,U)-\W_+(f)|\to0$. For general $f$ and $\delta>0$ take $f'$
+from Lemma~\ref{lem:window}. Then
+\[
+\E\frac1N\sum_{k=N}^{2N-1}|f-f'|(Y_k)=\E_{\W_+}\bigl[D_{I_N}|f-f'|\bigr]\le\W_+|f-f'|+2c\|D_{I_N}-1\|_{L^2(\W_+)},
+\]
+which is below $2\delta$ for large $N$ by Proposition~\ref{prop:L2}. This proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:72fbm}
+Let $U'_1,U'_2,\dots$ be further independent uniform variables, independent of $X$ and of $(U_k)$. There are random
+times $S_n\le-n$, $n\ge1$, each a function of $X$, $(U_k)$ and $U'_n$, such that $R_{S_n}X$ has law $\W_+$. In
+particular $X$ is an FBM.
+\end{proposition}
+
+\begin{proof}
+Fix $n$. Apply Lemma~\ref{lem:match} on the space carrying $X$ and $(U_k)$, with $E=\cC_+$, $\pi=\W_+$, $k_0=n$ and the
+maps $Y_k$. Condition~(i) holds because $Y_k$ has law $D_{[k,k+1]}\W_+$, and condition~(ii) is
+Lemma~\ref{lem:72avg} with $f=\1_A$. With $U'_n$ in the role of $U$ we obtain $K_n\ge n$ such that $Y_{K_n}$ has law
+$\W_+$. Put $S_n=-K_n-U_{K_n}\le-n$; then $R_{S_n}X=Y_{K_n}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:72}]
+Let $X$ have law $\mathbf Q_2$. By Lemma~\ref{lem:Q2basic}(c) the halves at $T=0$ are independent. By
+Proposition~\ref{prop:72fbm}, $X$ is an FBM. By Lemma~\ref{lem:Q2basic}(b), $\varrho X$ also has law $\mathbf Q_2$, so
+Proposition~\ref{prop:72fbm}, applied to $\varrho X$ with a further independent family of uniform variables, gives
+random times $S^\flat_n\to-\infty$ such that $R_{S^\flat_n}(\varrho X)$ has law $\W_+$. So $(X_{-t})_{t\in\R}$ is an FBM
+and $X$ is a BBM. All these times are defined on one probability space carrying $X$ and the uniform variables. Finally,
+if $\theta_HX$ had law $\W$ for some random time $H$, then $\theta_HX\in\mathcal Z$ almost surely, because
+$X\in\mathcal Z$ almost surely and $\mathcal Z$ is invariant. This contradicts Lemma~\ref{lem:nocommon}.
+\end{proof}
+
+\section*{Code and data availability}
+The paper uses no data and no computer code. All computations are written out in the proofs. The source of the paper
+is in the repository
+\url{https://github.com/yspennstate/independent-cuts-two-sided-brownian-motion}.
+Math Brain is described in~\cite{MathBrainRepo}.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+On 2--3 December 2026 a Codex agent (OpenAI), working on a list of open problems, produced the constructions of
+Theorems~\ref{thm:72} and~\ref{thm:73} and the proofs of Theorems~\ref{thm:main}, \ref{thm:72} and~\ref{thm:73} and
+of Proposition~\ref{prop:ac}. Claude Opus~5.5 (Anthropic), in Claude Code, produced the proofs in the form given here
+and the text of the paper. The notions of forward, backward and two-sided Brownian motion and of decomposable processes
+are due to Burdzy and Scheutzow~\cite[Definitions~2.1 and~2.2]{BS}, as are Problems~7.1--7.3~\cite[Section~7]{BS},
+the sufficient condition~\cite[Theorem~5.1]{BS}, and the example of an FBM and BBM that is not a
+2BM~\cite[Theorem~6.1 and Proposition~6.2]{BS}. The author chose the line of problems and directed the work, and is
+responsible for every mathematical claim in the paper, for any remaining error, and for decisions concerning its
+dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+
+\begin{longtable}{p{0.24\linewidth}p{0.68\linewidth}}
+\toprule
+FBM, BBM, 2BM & forward, backward, two-sided Brownian motion~\cite[Definition~2.1]{BS}\\
+$\cC$, $\cC_+$ & continuous paths on $\R$, on $[0,\infty)$, vanishing at $0$\\
+$\theta_t$, $R_t$, $L_t$, $R$, $L$ & shift of the time origin to $t$; future and reversed past at $t$; $R=R_0$, $L=L_0$\\
+$l\sqcup r$, $\vartheta_s$, $\varrho$ & splice of a past and a future; shift on $\cC_+$; time reversal\\
+$\W$, $\W_+$, $\W_1$ & two-sided Wiener measure; Wiener measure on $[0,\infty)$ and on $[0,1]$\\
+$\bar X$ & $(X_t-X_0)_{t\in\R}$\\
+$C_n$, $S$, $T$, $H$, $U$ & Brownian cuts; backward Brownian origin; independent cut; two-sided origin; uniform variable\\
+$S_n$, $K_n$ & forward Brownian origins; matched index\\
+$N$, $\gamma_N$ & invariant $\W$-null set; probability of $N$ after a Brownian future (Section~\ref{sec:71})\\
+$G$, $H_G$, $\mathcal F_t$, $A_{G,c}$, $A$, $\Gamma$ & open cover of $N$ and its conditional probability; past
+$\sigma$-field; exceptional sets (Lemmas~\ref{lem:exc} and~\ref{lem:Gamma})\\
+$V$, $\mu'$, $\Phi$, $\bar\Phi$, $\varphi$ & standard normal time and the law of $\theta_V\bar X$; normal distribution
+function, tail and density\\
+$p_k$, $s_k$, $\rho_k$, $m_k$, $h_k$, $\tau_k$, $\pi$, $Y_k$ & quantities of the matching Lemma~\ref{lem:match}\\
+$P_k$, $T_k$, $B^k$, $\mathcal F^k$ & pieces of a decomposable process~\cite[Definition~2.2]{BS}\\
+$\mathcal B$, $\beta_k$, $b_k$ & paths on $[0,1]$; blocks of a path; independent Wiener blocks (Section~\ref{sec:73})\\
+$I_j$, $J_j$, $c_j$, $d_j$ & receivers, senders, their left ends and lengths\\
+$\Delta_Iz$, $\Phi_\eta$, $\varepsilon_j$, $s_j$, $\eta_j$ & increment over $I$; sign flip; sender signs, receiver signs,
+flip signs\\
+$\mathbf Q_1$, $F_k$, $n(k)$, $D_k$, $\bar D_N$ & law in Theorem~\ref{thm:73}; future from $-k$; visible lanes; densities\\
+$\Psi_j$, $\mathcal M$, $\omega$, $E_j$ & lane products; the sign mark; cell width; lane events\\
+$k$, $a$, $b$ & kernel; $\int k^2$, $\int(k')^2$ (Section~\ref{sec:72})\\
+$\sigma_t$, $\sigma'_t$, $r_t$, $\varsigma_t$ & tail norms of $k$, $k'$; tail covariance; conditional standard deviation\\
+$\mathcal G$, $\mathcal G_+$ & paths of growth at most $(1+|u|)^{5/8}$\\
+$Z^\pm$, $V^\pm$, $Z^\pm_i$ & moving averages of the future and of the past; derivatives\\
+$c(u)$, $B$, $Z$, $V$, $\tilde B$ & regression curve; Brownian motion, its $Z^+$ and $V^+$ at $0$; regressed path\\
+$g$, $v_1$, $v_2$, $w$ & derivative weight, its support bounds, $w(v)=|v|g(v)$\\
+$\nu$, $\mathbf Q_2$, $\mathcal Z$ & law of each half; law in Theorem~\ref{thm:72}; common-zero event\\
+$\delta_\epsilon$, $p_a$, $c_\epsilon$, $\zeta$ & mollifier; normal density; normalizations\\
+$\nu^\epsilon$, $\mathbf Q_2^\epsilon$, $\rho_\epsilon$ & mollified laws and density\\
+$\sigma_{(1)}$, $C_1$ & norm of $k$ on $[0,1]$; density bound in Lemma~\ref{lem:farpast}\\
+$F_t$, $H_t$, $J_t$, $A_t$, $A'_t$ & future from $-t$; visible and missing parts of $Z^-(0)$, $V^-(0)$\\
+$\Lambda^\epsilon_t$, $L_t$ & mollified and limiting likelihood of the missing past\\
+$n_Z$, $n_I$, $n_i$ & bounds on numbers of weighted zeros (Lemma~\ref{lem:rice})\\
+$D_I$, $D^\epsilon_I$, $I_N$, $I^i$ & density of the view from a uniform time in $I$; its mollified version; intervals\\
+$\Sigma_i$, $\Sigma^\epsilon_i$, $\ell^1$, $\ell^2$ & weighted zero sums; independent missing pasts\\
+$\mathbf Z$, $\mathbf V$, $\mathbf C$, $\mathcal K$, $K^\epsilon$, $\kappa$ & Gaussian vectors, covariance and
+intensities in Proposition~\ref{prop:L2}\\
+$U_k$, $U'_n$, $Y_k$, $S^\flat_n$ & uniform offsets; matching variables; observed futures; backward origins in
+Section~\ref{sec:72}\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{BS} K.~Burdzy and M.~Scheutzow, \emph{Forward Brownian motion}, Probab. Theory Related Fields \textbf{160}
+(2014), no.~1--2, 95--126, \url{https://doi.org/10.1007/s00440-013-0524-x}; \arxiv{1302.6958}. Numbers of
+definitions, theorems, propositions, remarks, problems and sections refer to the post-publication arXiv version of~\cite{BS}.
+\bibitem{Kall} O.~Kallenberg, \emph{Foundations of modern probability}, Probability and its Applications (New York),
+Springer-Verlag, New York, second edition, 2002.
+\bibitem{Thor96} H.~Thorisson, \emph{Transforming random elements and shifting random fields}, Ann. Probab.
+\textbf{24} (1996), 2057--2064, \url{https://doi.org/10.1214/aop/1041903217}.
+\bibitem{ShmPrefix} Y.~Shmalo, \emph{A Brownian piece in front of a process absolutely continuous with respect to
+Brownian motion}, 2026, \url{https://doi.org/10.5281/zenodo.24292322}.
+\bibitem{Thor} H.~Thorisson, \emph{Coupling, stationarity, and regeneration}, Probability and its Applications (New
+York), Springer-Verlag, New York, 2000.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
